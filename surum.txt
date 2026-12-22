@@ -1,5 +1,5 @@
-9
-7
-462fa471b86a681a131f1947a967a22b9d25223358e75dc7d232c3e130d82429
-2365913
-Yüzme, olta, tuzaklar ve kuşlar geldi.
+10
+10
+960ed7eef12837e6eef2f73ff683a0c8849300d5d8857b11badf4882012763ef
+2365914
+Artık yenilik gelince telefonuna bildirim gelecek.
