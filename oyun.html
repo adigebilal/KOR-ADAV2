@@ -401,10 +401,10 @@ function fill(I){const add=(t,x,y,s=0)=>PR.push({t,x:x|0,y:y|0,s,h:3,i:PR.length
   if(k===2&&at(x,y-4)===2&&at(x,y+4)===2&&(b==='orman'||b==='tropik'))TU.push({x,y,s:f>.52&&z<.6?S['fl'+(f*37%4|0)]:S['gr'+n%3],f:n&1});else if(k===2&&b==='kizil'&&z<.5)TU.push({x,y,s:S.gr3,f:n&1});else if(k===1&&z<.3&&at(x,y+5)===1&&b!=='volkan')TU.push({x,y,s:z<.14?S.sh0:S.sh1,f:n&1})}
  TU.sort((a,b)=>a.y-b.y);
  // sonradan eklenenler hep sona: eski kayıtlardaki sıra numaraları bozulmaz
- const g=(j,k)=>h2(I.sd%9973+j*3.7,k),yer=(m,k,q,uz)=>{const l=[];for(let j=0;j<m*40&&l.length<m;j++){const x=36+g(j,k)*(W-72)|0,y=36+g(j,k+7)*((home?900:H)-72)|0;if(at(x,y)!==2||at(x+7,y)!==2||at(x-7,y)!==2||!free(x,y)||near2(x,y,PR,q)||near2(x,y,l,uz)||home&&hypot(x-430,y-480)<70)continue;l.push({x,y})}return l};
+ const g=(j,k)=>h2(I.sd%9973+j*3.7,k),yer=(m,k,q,uz)=>{const l=[];for(let j=0;j<m*300&&l.length<m;j++){const x=36+g(j,k)*(W-72)|0,y=36+g(j,k+7)*((home?900:H)-72)|0;if(at(x,y)!==2||at(x+7,y)!==2||at(x-7,y)!==2||!free(x,y)||near2(x,y,PR,q)||near2(x,y,l,uz)||home&&hypot(x-430,y-480)<70)continue;l.push({x,y})}return l};
  const al=min(1.6,W*H/9e5);for(const p of yer({kar:0,volkan:3}[b]??max(4,round(9*al)),211,13,70))add('ot',p.x,p.y);
  if(home)MOBS=HOME;else{const q={orman:['boar','boar','crab'],tropik:['crab','crab','boar'],kizil:['boar','boar','boar'],volkan:['bat','crab','bat'],kar:['boar','bat']}[b],m=I.R<110?2:round(I.R/38);MOBS=[];for(let j=0;j<m*8&&MOBS.length<m;j++){const t=q[j%q.length],p=find(40+rnd()*(W-80),40+rnd()*(H-80),t==='crab'?[1]:[2]);if(at(p.x,p.y)&&!CH_.some(c=>hypot(c.x-p.x,c.y-p.y)<50))MOBS.push([t,p.x,p.y])}}
- MOBS=[...MOBS,...yer({kar:0,volkan:1,kizil:2,tropik:4}[b]??4,307,12,130).map(p=>['snake',p.x,p.y])]}
+ MOBS=[...MOBS,...yer(PR.some(p=>p.t==='ot')?{volkan:1,kizil:2,tropik:4}[b]??4:0,307,12,130).map(p=>['snake',p.x,p.y])]}
 function gen(I){CI=I;for(const a of[PR,TU,WR,CH_,FISH])a.length=0;SOL=I.home?HSOL.slice():[];if(I.home){genHome();if(!BOT){BOT=find(455,955,[1]);SHIPD=find(640,1000,[1]);let by=900;while(at(590,by)!==0&&by<1100)by++;BOAT={x:590,y:by+36}}}else genIsle(I);fill(I);maps();if(PG)texMaps()}
 
 const SR={palm:5,oak:6,maple:6,pine:6,dead:5,rock:9,ore:9},TREE={palm:1,oak:1,maple:1,pine:1,dead:1};
@@ -528,7 +528,7 @@ function ending(k,uzak){if(N&&!uzak)netSend({k:'end',c:k});fade(()=>{scene={m:'e
 function intro(){scene={m:'intro',t:0};mode='scene';say([['n','Martı adlı küçük yük gemisi, üç günlük yolun ikinci gecesinde fırtınaya yakalandı.'],['d','Kaptan! Karşıda kara var! Haritada görünmüyor!'],['n','Kıyıda bir fener kulesi duruyordu. Ama ışığı yanmıyordu.'],['n','Sonra kayalar geldi.']],()=>fade(()=>{scene=null;mode='play';show('hud',1);save();say([['d','Öhö... Tuz. Kum. Yaşıyorum.'],['d','Güneş tepede. Gece olmadan bir ateş yakmalıyım. Kıyıda dal ve taş vardır.']])},'1. gün'))}
 /* ================= CANLILAR ================= */
 const HOME=[['crab',480,960],['crab',650,985],['crab',350,900],['crab',830,900],['crab',1190,790],['crab',1175,772],['boar',480,540],['boar',760,480],['boar',880,560],['boar',350,520],['boar',500,250],['boar',780,740],['boar',360,730],['bat',410,1310],['bat',600,1318],['bat',720,1302]];
-const CAN={boar:62,crab:22,bat:14,snake:16};
+const CAN={boar:57,crab:19.8,bat:14,snake:16};
 // q: boy (0..1). Büyük hayvanın canı da çoktur. Fırtına domuzları (f) yavrudur
 function mob(t,x,y,f,q=random()){const hp=max(1,CAN[t]*(f?.2:.88+.24*q)*dfc().h);return{t,x,y,hx:x,hy:y,z:f?.78:.78+.5*q,hp,mh:hp,s:0,m:random()*2,a:random()*6,hit:0,f}}
 function spawn(){E=MOBS.map(([t,x,y],i)=>{const p=find(x,y,t==='bat'?[10]:t==='crab'?[1]:[2]);return Object.assign(mob(t,p.x,p.y),{i})})}
@@ -626,7 +626,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Enter'
  else if(e.code==='KeyE'){holdA=true;doAct()}else if(e.code==='Space'&&mode==='play'){e.preventDefault();eqv()==='bow'?nisanBas('tus'):attack()}else if(e.code==='KeyX')degis();else if(/^Digit[1-5]$/.test(e.code)&&mode==='play')slKul(+e.code[5]-1);else if(e.code.startsWith('Shift'))kosSec(1);else if(e.code==='KeyL')mode==='pan'?close():open('lvlP');else if(e.code==='Space'&&mode==='fish')reel();else if(e.code==='KeyC')mode==='pan'?close():open('bagP');else if((e.code==='KeyQ'||e.code==='KeyR')&&mode==='play')turnCam(e.code==='KeyQ'?1:-1);else if(e.code==='KeyM')mode==='pan'?close():open('mapP');else if(e.code==='KeyJ')mode==='pan'?close():open('logP');else if(e.code==='Escape')mode==='pan'?close():open('menu')});
 addEventListener('keyup',e=>{if(kd[e.code]){keys[kd[e.code]]=0;ki()}if(e.code==='KeyE')holdA=false;if(e.code.startsWith('Shift'))kosSec(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend?.()}else if(mode!=='title')AC?.resume?.()});
-const SURUM=14;
+const SURUM=15;
 /* ================= BİRLİKTE: yerel ağ ================= */
 /* Dünya (görev, toplananlar, ateşler, düşmanlar, saat) ortaktır; çanta, can ve tekne kişiseldir.
    Ortak değerler yalnızca büyür, bu yüzden iki taraf da "büyük olanı al" kuralıyla birleşir. */
