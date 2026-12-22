@@ -1,5 +1,5 @@
-11
+12
 10
-4334c7bbc2b45b7cf0a1120345659c84a642c9c3bda7199ad3ca10e748ea5d76
-2372374
-Çanta sınıflara ayrıldı, yüzme yenilendi, dar ekranlardaki kayma düzeldi.
+937c7a7d7646a217fe3347636bc124afbf177a78ddb1370f3281614c8c16ab57
+2378630
+Ateş artık yakıyor, yiyecekler tek tek ve süreyle pişiyor, menüler tek dokunuşla açılıyor.
