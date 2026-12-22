@@ -1,5 +1,5 @@
+8
 7
-7
-237d4cc1db314a02bed0ca2021adf6e8c2d99c091c22bd215130372098038e2a
-2174792
-Oyun artık kendini güncelliyor.
+e5473ef114c376d199953eb2e09f96f4ad838b51e80f72df9a328f2adf9a7a17
+2270191
+Kılıç, yay, alet seviyeleri ve beceriler geldi.
