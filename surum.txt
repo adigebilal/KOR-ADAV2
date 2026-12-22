@@ -1,5 +1,5 @@
-18
+19
 10
-f46b80af6c52d5575b5fde1ca735bfeac48af5da042da5f5f3e96474c95ad12f
-2833048
-Sabit yürüme çubuğu, tuşların yerini ve büyüklüğünü değiştirme, girişte Ayarlar ve Güncelleme düğmeleri, daha çabuk ölen yengeçler.
+099cd3b6c410e9216dda5b723bf50719a4ee9203b3830c20a72a319ffbab0286
+2862199
+Yakınlaştırma, yeni balta ve kılıç savurmaları, sağlık bölümü ve ağrı kesici, ayrı üretim penceresi, etkileş düğmesi geri geldi
