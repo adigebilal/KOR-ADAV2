@@ -1,5 +1,5 @@
-16
+17
 10
-0feec4c0ef68675abf19683d5b7d51dd1d3d6900479c5ae52123357e5553db95
-2685323
-Tarla ve çapa, çömlek ve toprak fırın, yeni yemekler, çubuğu çekince koşma ve koşma animasyonu, sürükleyerek göz düzenleme, küçülen hayvanlar.
+173b94e71ee265997e0b3041ff22439ff7978fd523feee5c5be42e3b90d6a887
+2822634
+Daha yüksek ses, ses ve müzik ayarı, dokunarak etkileşim, yanıp sönen çerçeve, küçülen ve daha akıcı yılan.
