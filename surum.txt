@@ -1,5 +1,5 @@
-8
+9
 7
-e5473ef114c376d199953eb2e09f96f4ad838b51e80f72df9a328f2adf9a7a17
-2270191
-Kılıç, yay, alet seviyeleri ve beceriler geldi.
+462fa471b86a681a131f1947a967a22b9d25223358e75dc7d232c3e130d82429
+2365913
+Yüzme, olta, tuzaklar ve kuşlar geldi.
