@@ -1,5 +1,5 @@
+11
 10
-10
-960ed7eef12837e6eef2f73ff683a0c8849300d5d8857b11badf4882012763ef
-2365914
-Artık yenilik gelince telefonuna bildirim gelecek.
+4334c7bbc2b45b7cf0a1120345659c84a642c9c3bda7199ad3ca10e748ea5d76
+2372374
+Çanta sınıflara ayrıldı, yüzme yenilendi, dar ekranlardaki kayma düzeldi.
