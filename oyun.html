@@ -120,6 +120,8 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 #menu .m{display:grid;gap:14px}
 </style>
 <div id="title">
+ <button class="btn alt" id="surB" aria-label="Güncellemeler"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.500l5 5 5-5M5 20h14"/></svg><span>Güncelleme</span></button>
+ <button class="btn alt" id="ayrT" aria-label="Ayarlar"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"><path d="M4 7h7M17 7h3M4 17h3M13 17h7"/><circle cx="14" cy="7" r="2.600"/><circle cx="10" cy="17" r="2.600"/></svg><span>Ayarlar</span></button>
  <div><h1>Kör Ada</h1><p>Haritada adı yok. Feneri otuz yıldır yanmıyor. Ve sen kıyısında uyandın.</p></div>
  <div class="m"><button class="btn" id="cont" hidden>Devam et</button><button class="btn" id="new">Yeni oyun</button><button class="btn alt" id="birB">Birlikte oyna</button><button class="btn alt" id="gunB" hidden></button><claude-share hidden><button class="btn alt">Paylaş</button></claude-share></div>
 </div>
@@ -133,9 +135,12 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 <div id="atesP" class="pan" hidden><div class="box"><header><h2>Ateş</h2><button class="btn alt x" data-close aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="atL"></div></div></div>
 <div id="lvlP" class="pan" hidden><div class="box"><header><h2>Seviyeler</h2><button class="btn alt x" data-close aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="lvL"></div></div></div>
 <div id="netP" class="pan" hidden><div class="box"><header><h2>Birlikte oyna</h2><button class="btn alt x" id="netX" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div id="netB"></div></div></div>
+<div id="ayrP" class="pan" hidden><div class="box"><header><h2>Ayarlar</h2><button class="btn alt x" id="ayrX" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="m"><div id="sesA"><label for="sesV">Ses <output id="sesVo"></output></label><input type="range" id="sesV" min="0" max="100" step="5"><label for="sesM">Müzik <output id="sesMo"></output></label><input type="range" id="sesM" min="0" max="100" step="5"></div><button class="btn alt" id="duzB">Tuşların yerini ve büyüklüğünü değiştir</button></div></div></div>
+<div id="gunP" class="pan" hidden><div class="box"><header><h2>Güncelleme</h2><button class="btn alt x" id="gunX" aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header><div class="m"><p id="gunS"></p><p id="gunD" role="status"></p><button class="btn" id="gunY" hidden></button><button class="btn alt" id="gunK">Yeniden denetle</button></div></div></div>
+<div id="duzP" class="box" hidden><p id="duzA"></p><div class="r"><button class="btn alt" data-z="-1" aria-label="Küçült">−</button><b id="duzO"></b><button class="btn alt" data-z="1" aria-label="Büyüt">+</button></div><div class="r"><button class="btn alt" data-z="s">Sıfırla</button><button class="btn alt" data-z="v">Vazgeç</button><button class="btn" data-z="t">Tamam</button></div></div>
 <div id="menu" class="pan" hidden><div class="box"><header><h2>Mola</h2><button class="btn alt x" data-close aria-label="Kapat"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></header>
- <div class="m"><button class="btn" data-close>Oyuna dön</button><button class="btn alt" id="odaB">Arkadaşlarla oyna</button><button class="btn alt" id="lookB">Karakteri değiştir</button><div id="sesA"><label for="sesV">Ses <output id="sesVo"></output></label><input type="range" id="sesV" min="0" max="100" step="5"><label for="sesM">Müzik <output id="sesMo"></output></label><input type="range" id="sesM" min="0" max="100" step="5"></div><button class="btn alt" id="quit">Kaydet ve ana menüye dön</button></div>
- <p>Ekranın sol yarısında parmağını sürükleyerek yürü. Yaklaştığın şeyin çevresi yanıp söner: ona dokunursan toplar, konuşur ya da kullanırsın. Ağaç ve kayada parmağını basılı tut. Silah düğmesi vurur. Elinde yay varken silah düğmesini basılı tut, nişan almak için sürükle, bırakınca ok fırlar. Vazgeçmek için parmağını düğmeye geri getir. Suya yürüyünce yüzersin; mavi çubuk nefesindir, yüzdükçe uzar.</p><p>Koşmak için parmağını çemberin iyice dışına çek. Koşmak, vurmak ve kesmek sarı çubuğu, yani dayanıklılığını harcar; durunca dolar. Yılan tıslarsa geri çekil. Sıcak çubuğu dolarsa ağaç gölgesine ya da suya gir.</p><p>Alttaki gözleri düzenlemek için birine basılı tut. Çantada bir eşyayı basılı tutup göze sürükleyebilirsin.</p><p>Tarla: çapayla toprağı sür, yabani bitkilerden topladığın tohumu ek, olgunlaşınca hasat et. Kil su kenarında bulunur; ondan çömlek ve fırın yapılır.</p><p>Klavye: WASD veya oklar, E kullan, Boşluk vur, Shift koş, 1-5 hızlı kullanım, Q ve R kamerayı çevirir, X silah değiştirir, L seviyeler, C çanta, J günlük, M harita.</p><p>Birlikte oynarken menü açıkken oyun senin için durur, arkadaşların için sürer.</p><p>Tekneyle ekranın bittiği yere kadar gidersen komşu adaya geçersin. Bez, çivi, dişli ve boru batıklarda bulunur.</p><p>Yelken, motor ve dümeni çantadaki Tekne bölümünde yap, teknenin yanında tak. Motor yakıtla çalışır.</p></div></div>
+ <div class="m"><button class="btn" data-close>Oyuna dön</button><button class="btn alt" id="odaB">Arkadaşlarla oyna</button><button class="btn alt" id="lookB">Karakteri değiştir</button><button class="btn alt" id="ayrB">Ayarlar</button><button class="btn alt" id="quit">Kaydet ve ana menüye dön</button></div>
+ <p>Sol alttaki çubukla yürü. Tuşların yerini ve büyüklüğünü Ayarlar bölümünden değiştirebilirsin. Yaklaştığın şeyin çevresi yanıp söner: ona dokunursan toplar, konuşur ya da kullanırsın. Ağaç ve kayada parmağını basılı tut. Silah düğmesi vurur. Elinde yay varken silah düğmesini basılı tut, nişan almak için sürükle, bırakınca ok fırlar. Vazgeçmek için parmağını düğmeye geri getir. Suya yürüyünce yüzersin; mavi çubuk nefesindir, yüzdükçe uzar.</p><p>Koşmak için parmağını çemberin iyice dışına çek. Koşmak, vurmak ve kesmek sarı çubuğu, yani dayanıklılığını harcar; durunca dolar. Yılan tıslarsa geri çekil. Sıcak çubuğu dolarsa ağaç gölgesine ya da suya gir.</p><p>Alttaki gözleri düzenlemek için birine basılı tut. Çantada bir eşyayı basılı tutup göze sürükleyebilirsin.</p><p>Tarla: çapayla toprağı sür, yabani bitkilerden topladığın tohumu ek, olgunlaşınca hasat et. Kil su kenarında bulunur; ondan çömlek ve fırın yapılır.</p><p>Klavye: WASD veya oklar, E kullan, Boşluk vur, Shift koş, 1-5 hızlı kullanım, Q ve R kamerayı çevirir, X silah değiştirir, L seviyeler, C çanta, J günlük, M harita.</p><p>Birlikte oynarken menü açıkken oyun senin için durur, arkadaşların için sürer.</p><p>Tekneyle ekranın bittiği yere kadar gidersen komşu adaya geçersin. Bez, çivi, dişli ve boru batıklarda bulunur.</p><p>Yelken, motor ve dümeni çantadaki Tekne bölümünde yap, teknenin yanında tak. Motor yakıtla çalışır.</p></div></div>
 <style>
 #dlg{position:fixed;left:14px;right:14px;bottom:20px;max-width:660px;margin:auto;padding:14px 18px;min-height:128px;cursor:pointer;font-size:19px;background:#2c1f17}
 #dlg .r{display:flex;gap:16px}#dlg img{width:92px;height:92px;flex:none;border-radius:9px 15px 8px 17px/15px 8px 17px 9px;background:#c9b27c;border:3px solid var(--line)}
@@ -197,9 +202,17 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
 
 #hit{right:20px;width:92px;height:92px}#hit img{width:54px;height:54px}#swB{right:122px;width:50px;height:50px;bottom:calc(34px + var(--alt))}
 @media(min-width:561px),(orientation:landscape){#slt{left:150px;right:182px}}@media(max-height:480px){#hit{width:86px;height:86px}#swB{bottom:18px;right:114px}#bag,#log,#mapB{bottom:114px}}
-@media(max-height:480px){#menu .m{grid-template-columns:1fr 1fr;gap:10px}#menu #sesA{grid-column:2;grid-row:1/4}}
+@media(max-height:480px){#menu .m{grid-template-columns:1fr 1fr;gap:10px}#menu .m #quit{grid-column:1/-1}}
 #sesA{display:grid;gap:4px;padding:10px 14px 12px;background:#46331f;border:3px solid #120b08;border-radius:9px 15px 8px 17px/15px 8px 17px 9px}#sesA label{display:flex;justify-content:space-between;font-weight:800}#sesA output{color:#ffd26a}
 #sesA input{width:100%;height:34px;margin:0;background:none;-webkit-appearance:none;appearance:none;touch-action:none}#sesA input::-webkit-slider-runnable-track{height:12px;border-radius:7px;background:#17110e;border:2px solid #120b08;box-shadow:inset 0 0 0 1px #6b4c2e}#sesA input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#d8a94a;border:3px solid #120b08;box-shadow:inset 0 -4px 0 #9b7226}#sesA input::-moz-range-track{height:12px;border-radius:7px;background:#17110e}#sesA input::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#d8a94a;border:3px solid #120b08}#sesA input:focus-visible{outline:3px solid #ffd26a;border-radius:9px}
+
+#ayrP .m,#gunP .m{display:grid;gap:14px}#gunP p{margin:0}#gunS{font-weight:800;font-size:20px}
+#surB,#ayrT{position:absolute;top:12px;min-height:46px;padding:4px 14px 6px 10px;display:flex;align-items:center;gap:7px;font-size:16px}#surB{left:12px}#ayrT{right:12px}#surB.yeni{background:#4f6b34;box-shadow:inset 0 3px 0 #7c9a58,inset 0 -4px 0 #32461f,0 0 0 4px #ffd45a}
+#title{padding-top:max(9vh,76px)}@media(max-height:480px){#title{padding:66px 40px 14px}#title h1{font-size:60px}#title p{margin-top:8px}#title .m{grid-template-columns:1fr 1fr;width:min(440px,88vw);align-items:start}}
+#hud.duz{z-index:31;background:#05090ccc;touch-action:none;pointer-events:auto}#hud.duz>*{visibility:hidden}#hud.duz>#joy,#hud.duz>#hit,#hud.duz>#swB,#hud.duz>#slt,#hud.duz>#bag,#hud.duz>#log,#hud.duz>#mapB,#hud.duz>#lvB,#hud.duz>#cam,#hud.duz>#sesB{visibility:visible;outline:2px dashed #fff8;outline-offset:3px;opacity:1!important;touch-action:none}#hud.duz *{touch-action:none}#hud.duz>.sec{outline:4px solid #ffd45a!important}
+#hud.duz>#stats,#hud.duz>#top{visibility:visible;opacity:.4}#top{z-index:3}
+@media(max-height:480px){#gunB small{display:none}#title #gunB{font-size:16px;padding:4px 8px}}
+#duzP{position:fixed;z-index:32;left:50%;top:45%;transform:translate(-50%,-50%);padding:10px 14px 13px;width:min(330px,92vw);display:grid;gap:9px;background:#2c1f17;transition:opacity .15s}#duzP p{margin:0;text-align:center;font-weight:800;line-height:1.2}#duzP .r{display:flex;gap:8px;align-items:center}#duzP .r b{flex:1;text-align:center;font-size:20px}#duzP .r .btn{flex:1;min-height:44px;padding:4px 6px}
 </style>
 <div id="fish" class="box" hidden>Balık yeşile gelince dokun<i><span id="fz"></span><span id="fm"></span></i></div>
 <div id="dlg" class="box" hidden><div class="r"><img id="di" alt=""><div style="flex:1"><b id="dw"></b><div id="dt"></div></div></div><div id="ch"></div><div id="dn">Devam için dokun</div></div>
@@ -478,7 +491,7 @@ function fade(f,txt='',ms=500){const e=$('fade');e.textContent=txt;e.style.opaci
 function open(id){if(mode!=='play'||F&&id!=='menu')return;mode='pan';inp.x=inp.y=0;show(id,1);if(id==='bagP')bag();if(id==='lvlP')lvUI();if(id==='atesP')atesUI();if(id==='mapP')chart();if(id==='logP')$('pg').innerHTML=G.pages.length?G.pages.map(n=>`<article><b>${PAGES[n][0]}</b>${nmf(PAGES[n][1])}</article>`).join(''):'Henüz bir not bulmadın.'}
 function chart(){const v=lim(G.boat),r=3,g=goal(),gc=g?g.c0?[0,0]:g.c:null,ox=clamp(G.gx,-99,99),oy=G.gy;let h='';for(let y=oy-r;y<=oy+r;y++)for(let x=ox-r;x<=ox+r;x++){const I=isl(x,y),s=G.is[I.k]?.seen||I.k===CI.k,t=gc&&gc[0]===x&&gc[1]===y,out=ring(x,y)>v,z=22+I.R/470*66;h+=`<div class="${out?'out ':''}${I.k===CI.k?'me ':''}${t?'go':''}">${s?`<i class="${I.b}" style="width:${z}%;height:${z*.86}%"></i>`:'<u>?</u>'}${s||t?`<em>${I.n}</em>`:''}</div>`}
  $('grid').innerHTML=h;$('mapT').textContent=G.boat?`${NAMES[VES[G.boat.t]]} bu haliyle ${v>9?'her adaya':v>1?'2 ada uzağa':'komşu adalara'} gidebilir. Koyu alanlar şimdilik tehlikeli.`:'Denize açılmak için önce bir sal yap.'}
-function close(){for(const i of['bagP','logP','menu','mapP','setP','netP','lvlP','atesP'])show(i,0);if(mode==='pan')mode='play'}
+function close(){for(const i of['bagP','logP','menu','mapP','setP','netP','lvlP','atesP','ayrP'])show(i,0);if(DUZ)duzBit(1);if(mode==='pan')mode='play'}
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=close);
 const eskus=k=>k==='spear'||k==='bow'?k:/^(axe|sword)[13]?$/.test(k)?AILE(k):null,can=c=>Object.entries(c).every(([k,n])=>has(k,n));
 let tab=0;
@@ -551,7 +564,7 @@ function intro(){scene={m:'intro',t:0};mode='scene';say([['n','Martı adlı kü�
 /* ================= CANLILAR ================= */
 const HOME=[['crab',480,960],['crab',650,985],['crab',350,900],['crab',830,900],['crab',1190,790],['crab',1175,772],['boar',480,540],['boar',760,480],['boar',880,560],['boar',350,520],['boar',500,250],['boar',780,740],['boar',360,730],['bat',410,1310],['bat',600,1318],['bat',720,1302]];
 // en küçük boy ve farkı: yengeç en çok yarımız kadar
-const BOY={boar:[.62,.26],crab:[.46,.26],bat:[.75,.3],snake:[.5,.16]},CAN={boar:57,crab:19.8,bat:14,snake:16};
+const BOY={boar:[.62,.26],crab:[.46,.26],bat:[.75,.3],snake:[.5,.16]},CAN={boar:57,crab:9.9,bat:14,snake:16};
 // q: boy (0..1). Büyük hayvanın canı da çoktur. Fırtına domuzları (f) yavrudur
 function mob(t,x,y,f,q=random()){const hp=max(1,CAN[t]*(f?.2:.88+.24*q)*dfc().h);return{t,x,y,hx:x,hy:y,z:f?.6:BOY[t][0]+BOY[t][1]*q,hp,mh:hp,s:0,m:random()*2,a:random()*6,hit:0,f}}
 function spawn(){E=MOBS.map(([t,x,y],i)=>{const p=find(x,y,t==='bat'?[10]:t==='crab'?[1]:[2]);return Object.assign(mob(t,p.x,p.y),{i})})}
@@ -634,11 +647,12 @@ let FS=null;const fz_=()=>22*guc('balik');function fishing(f){FS={f,t:0,z:15+ran
 function reel(){const p=FS.p;show('fish',0);mode='play';if(p>=FS.z-1&&p<=FS.z+fz_()){give('fish');xp('balik',5);sfx.pick();FS.f.h=G.T+10}else{sfx.no();FS.f.h=G.T+.6;toast('Kaçtı!')}bits(FS.f.x,FS.f.y,'#e8fbf0',9);FS=null}
 const doAct=()=>{if(mode==='fish')return reel();if(mode==='play'&&cur){holdT=cur.hold||9e9;cur.f()}};
 /* ================= GİRDİ ================= */
-const cv=$('c'),keys={};let jp=null,jx,jy,kosJ=0;const kosJ_=v=>{kosJ=+v;$('joy').classList.toggle('kos',!!v)};
-cv.onpointerdown=e=>{if(mode==='fish'){e.avB=1;return reel()}if(mode!=='play'||jp!==null)return;jp=e.pointerId;jx=e.clientX;jy=e.clientY;try{cv.setPointerCapture(jp)}catch{}joy(0,0)};
-const joy=(x,y)=>{const j=$('joy');j.style.left=jx+'px';j.style.top=jy+'px';j.style.opacity=.95;j.firstChild.style.transform=`translate(${x}px,${y}px)`};
-cv.onpointermove=e=>{if(e.pointerId!==jp)return;let x=e.clientX-jx,y=e.clientY-jy,d=hypot(x,y);kosJ_(d>(kosJ?56:66));const R=kosJ?60:46,q=min(1,d/46)/(d||1);if(d<7)inp.x=inp.y=0;else{inp.x=x*q;inp.y=y*q}if(d>R){x*=R/d;y*=R/d}joy(x,y)};
-const jrest=()=>{jp=null;kosJ_(0);inp.x=inp.y=0;jx=88;jy=innerHeight-(innerWidth<=560&&innerHeight>innerWidth?156:96);joy(0,0);$('joy').style.opacity=.5};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===jp)jrest()};
+const cv=$('c'),keys={};let jp=null,jx,jy,jo=1,kosJ=0;// çubuk yerinde durur: jx, jy ortası, jo büyüklüğü. Yalnız kendi üstünden tutulur
+const kosJ_=v=>{kosJ=+v;$('joy').classList.toggle('kos',!!v)};
+cv.onpointerdown=e=>{if(mode==='fish'){e.avB=1;return reel()}if(mode!=='play'||hypot(e.clientX-jx,e.clientY-jy)>74*jo)return;e.avB=1;if(jp!==null)return;jp=e.pointerId;try{cv.setPointerCapture(jp)}catch{}cv.onpointermove(e)};
+const joy=(x,y)=>{const j=$('joy');j.style.left=jx+'px';j.style.top=jy+'px';j.style.transform=jo===1?'':`scale(${jo})`;j.style.opacity=.95;j.firstChild.style.transform=`translate(${x}px,${y}px)`};
+cv.onpointermove=e=>{if(e.pointerId!==jp)return;let x=(e.clientX-jx)/jo,y=(e.clientY-jy)/jo,d=hypot(x,y);kosJ_(d>(kosJ?56:66));const R=kosJ?60:46,q=min(1,d/46)/(d||1);if(d<7)inp.x=inp.y=0;else{inp.x=x*q;inp.y=y*q}if(d>R){x*=R/d;y*=R/d}joy(x,y)};
+const jrest=()=>{jp=null;kosJ_(0);inp.x=inp.y=0;[jx,jy,jo]=joyY();joy(0,0);$('joy').style.opacity=.5};cv.onpointerup=cv.onpointercancel=e=>{if(e.pointerId===jp)jrest()};
 $('fish').onpointerdown=()=>mode==='fish'&&reel();
 // dokunuş bir pencere açtıysa aynı dokunuşun click'i o penceredeki düğmeye basmasın
 let actP=false;addEventListener('pointerdown',e=>{actP=e.target===cv},true);addEventListener('click',e=>{if(actP&&e.detail&&e.target!==cv){e.stopPropagation();e.preventDefault()}},true);
@@ -659,7 +673,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Enter'
  else if(e.code==='KeyE'){holdA=true;doAct()}else if(e.code==='Space'&&mode==='play'){e.preventDefault();eqv()==='bow'?nisanBas('tus'):attack()}else if(e.code==='KeyX')degis();else if(/^Digit[1-5]$/.test(e.code)&&mode==='play')slKul(+e.code[5]-1);else if(e.code.startsWith('Shift'))kosSec(1);else if(e.code==='KeyL')mode==='pan'?close():open('lvlP');else if(e.code==='Space'&&mode==='fish')reel();else if(e.code==='KeyC')mode==='pan'?close():open('bagP');else if((e.code==='KeyQ'||e.code==='KeyR')&&mode==='play')turnCam(e.code==='KeyQ'?1:-1);else if(e.code==='KeyM')mode==='pan'?close():open('mapP');else if(e.code==='KeyJ')mode==='pan'?close():open('logP');else if(e.code==='Escape')mode==='pan'?close():open('menu')});
 addEventListener('keyup',e=>{if(kd[e.code]){keys[kd[e.code]]=0;ki()}if(e.code==='KeyE')holdA=false;if(e.code.startsWith('Shift'))kosSec(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend?.()}else if(mode!=='title')AC?.resume?.()});
-const SURUM=17;
+const SURUM=18;
 /* ================= BİRLİKTE: yerel ağ ================= */
 /* Dünya (görev, toplananlar, ateşler, düşmanlar, saat) ortaktır; çanta, can ve tekne kişiseldir.
    Ortak değerler yalnızca büyür, bu yüzden iki taraf da "büyük olanı al" kuralıyla birleşir. */
@@ -688,7 +702,7 @@ const benim=()=>Object.fromEntries(NME.map(k=>[k,G[k]]));
 function odaKur(){if(!AGK||N)return;const a=AGK.kur(G.nm||'Deniz');if(!a)return toast('Oda açılamadı. Wi-Fi ya da mobil erişim noktası açık mı?');N={no:0,host:1,p:new Map(),sh:flat_(),st:G.st,adr:a.split(' '),tx:s=>AGK.yolla(s),c:0,q:[]};G.pl??={};toast('Oda açıldı. Arkadaşların katılabilir.')}
 function odaKatil(adr){if(N)return;audio();netMsg='Bağlanılıyor...';const n={no:-1,host:0,p:new Map(),sh:{},st:0,c:0,q:[],ls:0};N=n;if(AGK){n.tx=s=>AGK.yolla(s);AGK.katil(adr)}else{const w=n.ws=new WebSocket('ws://'+location.host+'/ws');n.tx=s=>w.readyState===1&&w.send(s);w.onmessage=e=>N===n&&agOl('mesaj',e.data);w.onclose=()=>N===n&&agOl('koptu',n.no<0?'ulasilamadi':'')}netUI()}
 function netOff(){if(!N)return;const n=N;if(!n.host&&n.no>0&&G&&!n.dead&&!F&&scene?.m!=='end')netSend({k:'sv',me:benim()},0);for(const no of n.p.keys())delete IMG['pr'+no];N=null;if(AGK)AGK.kapat();else n.ws?.close()}
-let gun='';function agOl(t,v){if(t==='guncel'||t==='apk'){const i=v.indexOf('|'),not=v.slice(i+1,i+160);gun=t;$('gunB').innerHTML=`<b>${t==='apk'?'Yeni uygulama sürümünü indir':'Yenilik geldi, şimdi yükle'}</b>${not?`<small>${esc(not)}</small>`:''}`;$('gunB').hidden=false;if(G)toast('Yeni sürüm geldi. Ana menüden yükleyebilirsin.');return}if(t==='oda'){const[a,n,ad]=v.split('|');odalar.set(a,{a,n:+n,ad:adT(ad),t:nT()});if(!$('netP').hidden&&!N)netUI();return}
+let gun='';function agOl(t,v){if(t==='kontrol')return gunBitti(v);if(t==='guncel'||t==='apk'){const i=v.indexOf('|'),not=v.slice(i+1,i+160);gun=t;$('gunB').innerHTML=`<b>${t==='apk'?'Yeni uygulama sürümünü indir':'Yenilik geldi, şimdi yükle'}</b>${not?`<small>${esc(not)}</small>`:''}`;$('gunB').hidden=false;gunNot=not;gunBitti('var');if(G)toast('Yeni sürüm geldi. Ana menüden yükleyebilirsin.');return}if(t==='oda'){const[a,n,ad]=v.split('|');odalar.set(a,{a,n:+n,ad:adT(ad),t:nT()});if(!$('netP').hidden&&!N)netUI();return}
  if(!N)return;if(t==='koptu'){if(N.host)return;if(N.no<0||!G){const n={dolu:'Oda dolu (en çok 4 kişi).',surum:'Oyun sürümleri farklı. İkinizde de aynı sürüm olmalı.',adres:'Adres yanlış yazılmış.',oda:'Bu adreste bir oda yok.'}[v]||'Odaya ulaşılamadı. İkiniz de aynı Wi-Fi’da mısınız?';N=null;netMsg=n;netUI()}else N.dead=1;return}
  if(t!=='mesaj')return;const i=v.indexOf('|'),no=+v.slice(0,i);let o;try{o=JSON.parse(v.slice(i+1))}catch{return}if(!o||typeof o!=='object'||o.to!=null&&o.to!==N.no)return;try{rx(no,o)}catch(e){console.error(e)}}
 function rx(no,o){const k=o.k;
@@ -1045,6 +1059,44 @@ function yilanS(e){if(e.so!==e.s){e.so=e.s;e.st=time}const t=time-e.st;if(e.s===
  // gövde gittiği yolla dalgalanır, dururken ağır ağır kıpırdar; yukarı aşağı giderken gövde döner
  e.yf=(e.yf||0)+min(l*.55,1)+dt*1.6;const h=l>.03&&abs(dx)+abs(dy)>0?clamp(Math.atan2(dy*V.S,abs(dx)+.001),-.85,.85)*(e.sl?-1:1):0;e.ac=(e.ac||0)+(h-(e.ac||0))*min(1,dt*7);return S['snake'+(e.yf|0)%12]}
 
+/* ================= AYARLAR ================= */
+/* tuş yerleri: ekranın oranı olarak, yatay (y) ve dikey (d) ayrı saklanır. {id:[x,y,büyüklük]} */
+const TUS={joy:['Yürüme çubuğu',116,116],hit:['Silah',92,92],swB:['Silah değiştir',50,50],slt:['Hızlı kullanım',274,50],bag:['Çanta',60,60],log:['Günlük',60,60],mapB:['Deniz haritası',60,60],lvB:['Seviyeler',46,46],cam:['Kamera',138,46],sesB:['Seslen',46,46]};
+const tusOku=o=>{const r={y:{},d:{}};for(const k in r)for(const i in TUS){const v=o?.[k]?.[i];if(Array.isArray(v)&&v.length===3&&v.every(Number.isFinite))r[k][i]=[clamp(v[0],0,1),clamp(v[1],0,1),clamp(v[2],.6,1.8)]}return r};
+let TY=(()=>{try{return tusOku(JSON.parse(localStorage.getItem('kor-ada-tus')))}catch{return tusOku()}})(),DUZ=null;
+const yonE=()=>innerWidth>=innerHeight?'y':'d';
+function tusYer(i,v=TY[yonE()][i]){const[,w,h]=TUS[i],W=innerWidth,H=innerHeight,s=min(v[2],(W-8)/w),a=w*s/2+4,b=h*s/2+4;return[clamp(v[0]*W,a,max(a,W-a)),clamp(v[1]*H,b,max(b,H-b)),s]}
+function joyY(){return TY[yonE()].joy?tusYer('joy'):[88,innerHeight-(innerWidth<=560&&innerHeight>innerWidth?156:96),1]}
+function tusUygula(){const T=TY[yonE()];for(const i in TUS){if(i==='joy')continue;const e=$(i).style;if(!T[i]){for(const k of['left','top','right','bottom','width','transform'])e[k]='';continue}const[x,y,s]=tusYer(i);e.left=x+'px';e.top=y+'px';e.right=e.bottom='auto';if(i==='slt'||i==='cam')e.width=TUS[i][1]+'px';e.transform=`translate(-50%,-50%) scale(${s})`}if(jp===null)jrest()}
+function ayrAc(){audio();show(G?'menu':'title',0);show('ayrP',1)}
+function ayrKapa(){show('ayrP',0);show(G?'menu':'title',1)}
+/* tuş düzenleme: gerçek düğmeler sürüklenir, bu sırada oyun almaz */
+function duzAc(){show('ayrP',0);show('title',0);DUZ={o:JSON.stringify(TY),s:'joy',g:[],h:$('hud').hidden,bos:!$('slt').children.length,p:null,yr:0};show('hud',1);$('hud').classList.add('duz');for(const i in TUS){const e=$(i);if(e.hidden){DUZ.g.push(i);e.hidden=false}}if(DUZ.bos)$('slt').innerHTML='<button></button>'.repeat(5);show('duzP',1);duzUI()}
+function duzBit(geri){const d=DUZ;if(!d)return;DUZ=null;if(geri)TY=tusOku(JSON.parse(d.o));else try{localStorage.setItem('kor-ada-tus',JSON.stringify(TY))}catch{}for(const i of d.g)$(i).hidden=true;if(d.bos)$('slt').innerHTML='';for(const i in TUS)$(i).classList.remove('sec');$('hud').classList.remove('duz');show('hud',!d.h);show('duzP',0);tusUygula()}
+const duzCik=geri=>{duzBit(geri);show('ayrP',1)};
+function duzV(i){const T=TY[yonE()];if(!T[i]){const[x,y,s]=i==='joy'?joyY():(r=>[r.left+r.width/2,r.top+r.height/2,i==='slt'?1:min(1,r.width/TUS[i][1])])($(i).getBoundingClientRect());T[i]=[x/innerWidth,y/innerHeight,s]}return T[i]}
+function duzUI(){const i=DUZ.s,T=TY[yonE()][i];tusUygula();for(const k in TUS)$(k).classList.toggle('sec',k===i);$('duzA').textContent=TUS[i][0]+': sürükle ya da büyüklüğünü değiştir';$('duzO').textContent='%'+round((T?tusYer(i)[2]:1)*100)}
+// araç kutusu seçili düğmenin üstüne gelmesin
+function duzKutu(){const a=$(DUZ.s).getBoundingClientRect(),k=$('duzP');let en=1e9,b='';for(const y of['45%','24%','72%']){k.style.top=y;const r=k.getBoundingClientRect(),o=max(0,min(a.right,r.right)-max(a.left,r.left))*max(0,min(a.bottom,r.bottom)-max(a.top,r.top))+(r.top<0||r.bottom>innerHeight?1e5:0);if(o<en){en=o;b=y}}k.style.top=b}
+const duzHd=(x,y)=>{let b=null,m=26;for(const i in TUS){const r=$(i).getBoundingClientRect(),d=hypot(max(r.left-x,0,x-r.right),max(r.top-y,0,y-r.bottom))+(i===DUZ.s?-1:0);if(d<m){m=d;b=i}}return b};
+$('hud').addEventListener('pointerdown',e=>{if(!DUZ)return;e.stopPropagation();e.preventDefault();if(DUZ.p)return;const i=duzHd(e.clientX,e.clientY);if(!i)return;DUZ.s=i;const v=duzV(i),[x,y]=tusYer(i,v);DUZ.p={id:e.pointerId,dx:x-e.clientX,dy:y-e.clientY};$('duzP').style.opacity=.3;duzUI()},true);
+addEventListener('pointermove',e=>{const p=DUZ?.p;if(!p||p.id!==e.pointerId)return;const v=duzV(DUZ.s);v[0]=(e.clientX+p.dx)/innerWidth;v[1]=(e.clientY+p.dy)/innerHeight;const q=tusYer(DUZ.s,v);v[0]=q[0]/innerWidth;v[1]=q[1]/innerHeight;tusUygula()});
+for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(DUZ?.p?.id!==e.pointerId)return;DUZ.p=null;$('duzP').style.opacity=1;duzUI();duzKutu()});
+$('hud').addEventListener('click',e=>{if(DUZ){e.stopPropagation();e.preventDefault()}},true);$('hud').addEventListener('contextmenu',e=>DUZ&&e.preventDefault());
+$('duzP').onclick=e=>{const z=e.target.closest('[data-z]')?.dataset.z;if(!z||!DUZ)return;if(z==='t'){sfx.pick();return duzCik(0)}if(z==='v')return duzCik(1);if(z==='s'){TY[yonE()]={};sfx.pick();duzUI();return duzKutu()}const v=duzV(DUZ.s);v[2]=clamp(round((v[2]+ +z*.1)*10)/10,.6,1.8);duzUI();duzKutu()};
+$('ayrB').onclick=$('ayrT').onclick=ayrAc;$('ayrX').onclick=ayrKapa;$('duzB').onclick=()=>{duzAc();duzKutu()};
+/* ================= GÜNCELLEME EKRANI ================= */
+let gunNot='',gunZ=0;$('gunS').textContent='Yüklü sürüm: '+SURUM;
+function gunYaz(t){$('gunD').textContent=t;$('gunK').disabled=!!gunZ;$('gunK').hidden=!AGK;$('gunY').hidden=!gun;$('gunY').textContent=gun==='apk'?'Yeni uygulamayı indir':'Şimdi yükle';$('surB').classList.toggle('yeni',!!gun)}
+function gunBitti(v){clearTimeout(gunZ);gunZ=0;gunYaz(gun?'Yeni sürüm var. '+gunNot:v==='yok'?'Oyun güncel, yeni sürüm yok.':v==='hata'?'Denetlenemedi. İnternet bağlantını kontrol edip yeniden dene.':'Yeni sürüm bulunamadı. İnternetin açıksa oyun günceldir.')}
+// eski uygulamalarda denetle yoktur: hazir yeni sürüm varsa haber verir, yoksa susar
+function gunBak(){if(!AGK)return gunYaz('Güncellemeler Android uygulamasında denetlenir.');if(gunZ)return;if(gun)return gunBitti('var');const y=typeof AGK.denetle==='function';gunZ=setTimeout(()=>gunBitti(y?'hata':'sus'),y?45000:20000);gunYaz('Denetleniyor...');try{y?AGK.denetle():AGK.hazir()}catch{gunBitti('hata')}}
+$('surB').onclick=()=>{audio();show('title',0);show('gunP',1);gunBak()};$('gunK').onclick=gunBak;$('gunY').onclick=()=>$('gunB').onclick();const gunKapa=()=>{show('gunP',0);show('title',1)};$('gunX').onclick=gunKapa;
+// geri: açık ayar penceresini kapatır. Uygulamanın geri tuşu da bunu sorar
+function geriAl(){if(DUZ)duzCik(1);else if(!$('ayrP').hidden)ayrKapa();else if(!$('gunP').hidden)gunKapa();else return false;return true}
+window.geriAl=()=>geriAl()||!G&&(mk?(mkEnd(),true):!$('netP').hidden&&($('netX').click(),true));
+addEventListener('keydown',e=>{if(!DUZ&&$('ayrP').hidden&&$('gunP').hidden)return;e.stopImmediatePropagation();if(e.code==='Escape')geriAl()},true);
+
 /* ================= DÖNGÜ ================= */
 const hour=()=>G.T%24,dark=()=>{if(G.cave)return .93;const h=hour();return F?.72:h<5?.74:h<7?.74*(7-h)/2:h<17.5?0:h<20.5?.74*(h-17.5)/3:.74};
 let ui=0,sv=0;
@@ -1076,7 +1128,7 @@ function update(dt){time+=dt;shake=max(0,shake-dt);flash=max(0,flash-dt*2.2);swi
   if((F.th-=dt)<0){F.th=5+random()*6;if(!calm)flash=1;sfx.thunder()}if(F.p>=100){endF();return}}
  cur=candidates();if(holdA&&cur?.hold&&(holdT-=dt)<=0){holdT=cur.hold;cur.f()}
  if((sv+=dt)>15){sv=0;save()}}
-function hud(){if(!G)return;$('bh').style.width=G.hp+'%';$('bf').style.width=G.fd+'%';$('bw').style.width=G.wt+'%';const h=hour(),d=floor(G.T/24);
+function hud(){if(!G||DUZ)return;$('bh').style.width=G.hp+'%';$('bf').style.width=G.fd+'%';$('bw').style.width=G.wt+'%';const h=hour(),d=floor(G.T/24);
  gokCiz(h,d);$('obj').innerHTML='<b>Görev:</b> '+OBJ().t;$('obj').hidden=!!F;$('mapB').hidden=!G.fl.chart||!!F;$('hit').classList.toggle('off',!!G.sail);{const m=G.boat?.p.m&&G.sail===1;$('sesB').hidden=!N;if(!N)$('sesK').hidden=true;$('fuelR').hidden=!m;yasHud();if(m)$('fuelB').style.width=G.boat.f+'%'};
  const q=eqv(),w=IC[eqI(q)];if($('hitI').src!==w)$('hitI').src=w;$('okN').hidden=q!=='bow';if(q==='bow')$('okN').textContent=okN();$('swB').hidden=silahlar().length<2||!!G.sail;
  if(F){$('ff').style.width=F.flame+'%';$('ff').style.background=F.flame<30?'#e8453c':'#ffc23d';$('fs').style.width=F.p+'%'}
@@ -1169,7 +1221,7 @@ let flat;function flatGround(fcs){if(!flat){const q8=c=>c.map(v=>v*255),bb=BIO[C
  const cave=!!G?.cave,y0=cave?1232:0,h0=cave?H-1232:CI.home?1232:H;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle=cave?'#0a080c':'#1c5468';ctx.fillRect(0,0,cv.width,cv.height);
  for(let y=0;y<vh;y+=2){const q=y+1-V.cy,n=V.S*V.D+q*V.C;if(n<20)continue;const ry=q*V.D/n;if(ry<-FAR)continue;const k=V.D/(V.D-ry*V.C),m=V.S*k*k;ctx.save();ctx.setTransform(Z,0,0,Z,0,0);ctx.beginPath();ctx.rect(0,y,vw,2.3);ctx.clip();ctx.transform(k*V.c,-m*V.s,k*V.s,m*V.c,vw/2-k*(V.c*V.x+V.s*V.y),y+1-m*(ry+V.c*V.y-V.s*V.x));ctx.drawImage(flat,0,y0,W,h0,0,y0,W,h0);ctx.restore()}
  ctx.setTransform(Z,0,0,Z,0,0);const f=ctx.createLinearGradient(0,0,0,V.cy*.8);f.addColorStop(0,`rgba(${fcs},.95)`);f.addColorStop(1,`rgba(${fcs},0)`);ctx.fillStyle=f;ctx.fillRect(0,0,vw,V.cy)}
-function size(){const w=innerWidth,h=innerHeight;sc=max(1.8,min(w,h)/195);vw=w/sc;vh=h/sc;const r=min(devicePixelRatio||1,2.5,Math.sqrt(3.4e6/(w*h)))*QL;Z=sc*max(.6,r);cv.width=round(vw*Z);cv.height=round(vh*Z);const q=min(1,Math.sqrt(1.7e6*QL/(cv.width*cv.height)));gc.width=round(cv.width*q);gc.height=round(cv.height*q);dk.width=Math.ceil(vw);dk.height=Math.ceil(vh);if(jp===null){jrest();ki()}}
+function size(){const w=innerWidth,h=innerHeight;sc=max(1.8,min(w,h)/195);vw=w/sc;vh=h/sc;const r=min(devicePixelRatio||1,2.5,Math.sqrt(3.4e6/(w*h)))*QL;Z=sc*max(.6,r);cv.width=round(vw*Z);cv.height=round(vh*Z);const q=min(1,Math.sqrt(1.7e6*QL/(cv.width*cv.height)));gc.width=round(cv.width*q);gc.height=round(cv.height*q);dk.width=Math.ceil(vw);dk.height=Math.ceil(vh);tusUygula();if(jp===null)ki()}
 addEventListener('resize',size);
 /* ---------- sprite, gölge, ışık ---------- */
 // HL: sıradaki ilk çizimin çevresine yanıp sönen ışıklı kenar koyar (dokunulabilir şey)

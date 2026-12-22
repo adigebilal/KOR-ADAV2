@@ -1,5 +1,5 @@
-17
+18
 10
-173b94e71ee265997e0b3041ff22439ff7978fd523feee5c5be42e3b90d6a887
-2822634
-Daha yüksek ses, ses ve müzik ayarı, dokunarak etkileşim, yanıp sönen çerçeve, küçülen ve daha akıcı yılan.
+f46b80af6c52d5575b5fde1ca735bfeac48af5da042da5f5f3e96474c95ad12f
+2833048
+Sabit yürüme çubuğu, tuşların yerini ve büyüklüğünü değiştirme, girişte Ayarlar ve Güncelleme düğmeleri, daha çabuk ölen yengeçler.
