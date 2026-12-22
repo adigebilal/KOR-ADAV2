@@ -1,5 +1,5 @@
-15
+16
 10
-9331d35b0df1b9dd525936a6c3fd0e36cd770451f9ac1c186884c3362cef7f5d
-2538141
-Dayanıklılık ve koşu, yılan ve panzehir, sıcak ve gölge, hızlı kullanım gözleri, seviyeyle açılan silahlar, güçlü hayvanlar, yeniden büyüyen ağaçlar.
+0feec4c0ef68675abf19683d5b7d51dd1d3d6900479c5ae52123357e5553db95
+2685323
+Tarla ve çapa, çömlek ve toprak fırın, yeni yemekler, çubuğu çekince koşma ve koşma animasyonu, sürükleyerek göz düzenleme, küçülen hayvanlar.
