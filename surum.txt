@@ -1,5 +1,5 @@
-21
+22
 10
-2548374dbde3d37003143a3d07c3a2daee4fc1764ed7eb917cb72ea2d33c6cad
-2992468
-Mağarada duvarlara takılma düzeltildi, engellerin yanından daha rahat geçilir
+35e659648a5c2ff1dcc3e0dc86e210394ebdf16df652d57b7016bf1c7f645f11
+3133076
+Küçülen kayalar, yaprak, su toplayıcı, yaprak çadır, yatak, tokmak, yeşil ve kırmızı yer gösterme, yeni simgeler
