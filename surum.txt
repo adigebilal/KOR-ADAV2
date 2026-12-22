@@ -1,5 +1,5 @@
-22
+23
 10
-35e659648a5c2ff1dcc3e0dc86e210394ebdf16df652d57b7016bf1c7f645f11
-3133076
-Küçülen kayalar, yaprak, su toplayıcı, yaprak çadır, yatak, tokmak, yeşil ve kırmızı yer gösterme, yeni simgeler
+002b7ae51404052191bbe4466fa92e006a4044c0cb9bf9e004ac1f8158cc4a40
+3135823
+Oyun açılırken yeni sürüm denetlenir, varsa sorar ve günceller
