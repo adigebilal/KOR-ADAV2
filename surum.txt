@@ -1,5 +1,5 @@
-23
+24
 10
-002b7ae51404052191bbe4466fa92e006a4044c0cb9bf9e004ac1f8158cc4a40
-3135823
-Oyun açılırken yeni sürüm denetlenir, varsa sorar ve günceller
+b0e030ba0e4e122299713a28085dd5092a149770a6ab6c8f83688202272dcc8f
+4001141
+Daha keskin HD görüntü
