@@ -738,7 +738,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Enter'
  else if(e.code==='KeyE'){holdA=true;doAct()}else if(e.code==='Space'&&mode==='play'){e.preventDefault();eqv()==='bow'?nisanBas('tus'):attack()}else if(e.code==='KeyX')degis();else if(/^Digit[1-5]$/.test(e.code)&&mode==='play')slKul(+e.code[5]-1);else if(e.code.startsWith('Shift'))kosSec(1);else if(e.code==='KeyL')mode==='pan'?close():open('lvlP');else if(e.code==='Space'&&mode==='fish')reel();else if(e.code==='KeyU')mode==='pan'?close():open('ureP');else if(e.key==='+'||e.key==='=')zumla(.25);else if(e.key==='-')zumla(-.25);else if(e.code==='KeyC')mode==='pan'?close():open('bagP');else if((e.code==='KeyQ'||e.code==='KeyR')&&mode==='play')turnCam(e.code==='KeyQ'?1:-1);else if(e.code==='KeyM')mode==='pan'?close():open('mapP');else if(e.code==='KeyJ')mode==='pan'?close():open('logP');else if(e.code==='Escape')mode==='pan'?close():KR?kurX():open('menu')});
 addEventListener('keyup',e=>{if(kd[e.code]){keys[kd[e.code]]=0;ki()}if(e.code==='KeyE')holdA=false;if(e.code.startsWith('Shift'))kosSec(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend?.()}else if(mode!=='title')AC?.resume?.()});
-const SURUM=26;
+const SURUM=27;
 /* ================= BİRLİKTE: yerel ağ ================= */
 /* Dünya (görev, toplananlar, ateşler, düşmanlar, saat) ortaktır; çanta, can ve tekne kişiseldir.
    Ortak değerler yalnızca büyür, bu yüzden iki taraf da "büyük olanı al" kuralıyla birleşir. */
@@ -1229,9 +1229,10 @@ function tusUygula(){const T=TY[yonE()];for(const i in TUS){if(i==='joy')continu
 /* ekran hızı ve çizim motoru */
 function hzUI(){for(const b of document.querySelectorAll('[data-hz]'))b.classList.toggle('sel',+b.dataset.hz===FPS);for(const b of document.querySelectorAll('[data-mo]'))b.classList.toggle('sel',b.dataset.mo===(GM?'gl':'2d'));$('sayB').textContent=SAY?'Kare sayacını gizle':'Kare sayacını göster';
  let n=0;try{n=AGK?.hzEn?.()|0}catch{}n=n||[60,75,90,120,144,165,240].reduce((a,b)=>abs(b-1000/EKH)<abs(a-1000/EKH)?b:a);$('hzN').textContent=(FPS===60?'Pili en az harcayan ayar. ':FPS?'Daha akıcı, pili daha hızlı bitirir. ':'Ekranın izin verdiği en yüksek hız, pili en çok bu harcar. ')+(n<=60?'Bu ekran 60 Hz görünüyor, 60 fps üstü fark etmez.':`Bu ekran ${n} Hz.`);
- $('moN').textContent=GM?'Görüntüde bozukluk olursa eskiye geç.':'Yeni motor ekran kartını daha verimli kullanır.'}
+ $('moN').textContent=GM?'Görüntüde bozukluk olursa eskiye geç.':MOT.not==='hata'?'Yeni motor bu cihazda hata verdi, eskiye dönüldü. Yeniden denemek için Yeni düğmesine bas.':MOT.not==='yok'?'Bu cihaz yeni motoru açamıyor. Android System WebView ya da tarayıcı güncellemesi işe yarayabilir.':'Yeni motor ekran kartını daha verimli kullanır.'}
+let moZ=0;const motorSoz=()=>{if(!MOT.yeni||mode!=='title')return;MOT.yeni=0;toast(GM?'Yeni çizim motoru açık.':MOT.ist==='2d'&&MOT.not!=='hata'?'Eski çizim motoru açık.':MOT.not==='hata'?'Yeni motor hata verdi, eskiye dönüldü.':'Bu cihaz yeni motoru açamıyor, eskisi açık.')};
 $('hzA').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='sayB'){SAY=+!SAY;try{localStorage.setItem('kor-ada-sayac',SAY)}catch{}}else{FPS=+b.dataset.hz;ham=[];kaT=[];kaU=0;try{localStorage.setItem('kor-ada-hz',FPS)}catch{}hzUygula()}hzUI()};
-$('moA').onclick=e=>{const m=e.target.closest('[data-mo]')?.dataset.mo;if(!m||m===(GM?'gl':'2d'))return;try{localStorage.setItem('kor-ada-motor',m)}catch{}if(G)save();location.reload()};
+$('moA').onclick=e=>{const m=e.target.closest('[data-mo]')?.dataset.mo;if(!m||moZ||m===(GM?'gl':'2d'))return;moZ=1;try{if(G)save()}catch{}for(const b of $('moA').querySelectorAll('[data-mo]'))b.disabled=true;$('moN').textContent='Motor değişiyor, oyun yeniden açılıyor...';setTimeout(()=>{$('moN').textContent='Seçimin saklandı. Oyunu tamamen kapatıp açınca değişir.'},7000);setTimeout(()=>motorAc(m),60)};
 function ayrAc(){audio();hzUI();show(G?'menu':'title',0);show('ayrP',1)}
 function ayrKapa(){show('ayrP',0);show(G?'menu':'title',1)}
 /* tuş düzenleme: gerçek düğmeler sürüklenir, bu sırada oyun almaz */
@@ -1340,10 +1341,10 @@ function kurCiz(add,SHD){if(!KR||KR.x==null)return;const{k,x,y,ne}=KR,q=KUR[k],R
 let acD=0,acS=0,acY=0,acZ=0,acH=0;
 const acHazir=()=>{if(!acH)return;clearTimeout(acH);acH=0;try{GN.hazir?.()}catch{}};
 function acEkran(h,t,sor){$('acH').textContent=h;$('acT').textContent=t;$('acI').hidden=!!sor;$('acE').hidden=!sor;$('acE').disabled=false;$('acS').hidden=false;$('acS').textContent=sor?'Sonra':'Beklemeden geç';show('title',0);show('acP',1)}
-function acBas(){if(!GN||mode!=='title'){acD=3;if(GN)setTimeout(()=>GN.hazir?.(),1500);return}const y=typeof GN.denetle==='function';acD=1;acEkran('Kör Ada','Güncelleme denetleniyor...');
+function acBas(){if(!GN||mode!=='title'){acD=3;motorSoz();if(GN)setTimeout(()=>GN.hazir?.(),1500);return}const y=typeof GN.denetle==='function';acD=1;acEkran('Kör Ada','Güncelleme denetleniyor...');
  // eski uygulama yenilik yoksa hiç haber vermez, onda daha kısa beklenir
  acZ=setTimeout(acGec,y?10000:4500);acH=setTimeout(acHazir,y?4000:0);if(y)try{GN.denetle()}catch{acGec()}}
-function acGec(){clearTimeout(acZ);acD=3;acY=0;show('acP',0);if(mode==='title'){show('title',1);if(CAT.length)hesAc()}}
+function acGec(){clearTimeout(acZ);acD=3;acY=0;show('acP',0);if(mode==='title'){show('title',1);motorSoz();if(CAT.length)hesAc()}}
 function acSor(){clearTimeout(acZ);acD=2;acS=1;const a=gun==='apk';acEkran(a?'Yeni uygulama var':'Yeni sürüm var',(gunNot?gunNot.replace(/[.\s]*$/,'. '):'')+(a?'İndirip kurman gerekiyor. Kaydın silinmez.':'Şimdi güncellensin mi? Birkaç saniye sürer, kaydın silinmez.'),1);$('acE').textContent=a?'İndir':'Güncelle'}
 function acSonuc(){if(acD===1){acHazir();gun?acSor():acGec()}else if(acD===3&&gun&&!acS&&mode==='title'&&!$('title').hidden)acSor()}
 $('acS').onclick=acGec;$('acE').onclick=()=>{if(acY)return;if(gun==='apk'){AGK.indir();return acGec()}acY=1;$('acE').disabled=true;$('acS').hidden=true;$('acI').hidden=false;$('acT').textContent='Güncelleniyor...';acZ=setTimeout(()=>{acGec();toast('Güncellenemedi. Oyunu kapatıp açınca yeniden dener.')},12000);setTimeout(()=>GN.yenile(),250)};
@@ -1465,7 +1466,16 @@ function hud(){if(!G||DUZ)return;$('bh').style.width=G.hp+'%';$('bf').style.widt
    Canvas 2D komutlarının oyunda kullanılan kısmını WebGL2 ile çizer. Üçgenler tek listede birikir, 8 resme kadar tek seferde
    ekran kartına gider. Renkler alfa ile çarpılmış tutulur; 'lighter' alfa=0 yazarak aynı listede kalır.
    WebGL2 yoksa GM boş kalır ve oyun Canvas 2D ile çizilir */
-const GM=(()=>{const gl=(()=>{try{if(localStorage.getItem('kor-ada-motor')==='2d')return null}catch{}try{return cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:true})}catch{return null}})();if(!gl)return null;
+/* Motor seçimi. sec: oyuncunun seçtiği ('gl', '2d' ya da boş). Kayıt yazılamayan cihazda window.name taşır.
+   not: yeni motor neden kapalı ('yok': cihaz açamadı, 'hata': çizerken bozuldu) */
+const MOT=(()=>{const o={sec:null,not:'',yeni:0,ist:null},al=k=>{try{return localStorage.getItem(k)}catch{return null}};o.sec=al('kor-ada-motor');if(al('kor-ada-motor-hata')==='1')o.not='hata';
+ const m=/^motor:(gl|2d):(\d)$/.exec(window.name||'');if(m){o.ist=o.sec=m[1];o.yeni=1;if(m[2]==='1')o.not='hata';window.name='motor-'+m[1]}else{const e=/^motor-(gl|2d)$/.exec(window.name||'');if(e&&!o.sec)o.sec=e[1]}return o})();
+// Motor ancak sayfa yeniden açılınca değişir. Uygulamada sayfayı uygulamanın kendisi yeniler: bazı telefonlarda location.reload engelleniyor
+function motorAc(m,hata){try{localStorage.setItem('kor-ada-motor',m);hata?localStorage.setItem('kor-ada-motor-hata','1'):localStorage.removeItem('kor-ada-motor-hata')}catch{}window.name='motor:'+m+':'+(hata?1:0);
+ const y=()=>{try{location.reload()}catch{}};if(typeof window.AG?.yenile==='function'){try{window.AG.yenile()}catch{y()}setTimeout(y,3000)}else y()}
+const GM=(()=>{const gl=(()=>{if(MOT.sec==='2d')return null;const o={alpha:false,antialias:false,depth:false,stencil:true,powerPreference:'high-performance'};let g=null;try{g=cv.getContext('webgl2',{...o,failIfMajorPerformanceCaveat:true})}catch{}
+ // tarayıcı "yavaş olur" deyip vermediyse yalnız oyuncu yeni motoru seçtiyse yine açılır
+ if(!g&&MOT.sec==='gl')try{g=cv.getContext('webgl2',o)}catch{}if(!g)MOT.not=MOT.not||'yok';return g})();if(!gl)return null;
 const VS_=`#version 300 es
 layout(location=0)in vec2 p;layout(location=1)in vec2 u;layout(location=2)in vec4 c;layout(location=3)in vec2 i;uniform vec2 r;out vec2 U;out vec4 C;flat out vec2 I;void main(){U=u;C=c;I=i;gl_Position=vec4(p.x*r.x-1.,1.-p.y*r.y,0.,1.);}`,
 FS_=`#version 300 es
@@ -1476,7 +1486,7 @@ const slot=new Array(8).fill(null),kul=new Uint8Array(8);let sira=0,nesil=0,bos;
 // çizim hedefi olan resim hiçbir birimde bağlı kalamaz
 const coz=h=>{for(let i=0;i<8;i++)if(slot[i]===h){gl.activeTexture(gl.TEXTURE8+i);gl.bindTexture(gl.TEXTURE_2D,bos);slot[i]=null}};
 function kur(){nesil++;nv=ni=0;slot.fill(null);kul.fill(0);hedef=undefined;clipOn=0;const sh=(t,s)=>{const h=gl.createShader(t);gl.shaderSource(h,s);gl.compileShader(h);if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)&&!gl.isContextLost())throw Error(gl.getShaderInfoLog(h));return h};
- prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,VS_));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,FS_));gl.linkProgram(prg);gl.useProgram(prg);uR=gl.getUniformLocation(prg,'r');gl.uniform1iv(gl.getUniformLocation(prg,'t'),[8,9,10,11,12,13,14,15]);
+ prg=gl.createProgram();gl.attachShader(prg,sh(gl.VERTEX_SHADER,VS_));gl.attachShader(prg,sh(gl.FRAGMENT_SHADER,FS_));gl.linkProgram(prg);if(!gl.getProgramParameter(prg,gl.LINK_STATUS)&&!gl.isContextLost())throw Error(gl.getProgramInfoLog(prg));gl.useProgram(prg);uR=gl.getUniformLocation(prg,'r');gl.uniform1iv(gl.getUniformLocation(prg,'t'),[8,9,10,11,12,13,14,15]);
  vao=gl.createVertexArray();gl.bindVertexArray(vao);vb=gl.createBuffer();ib=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,buf.byteLength,gl.DYNAMIC_DRAW);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,IX.byteLength,gl.DYNAMIC_DRAW);
  for(const[l,n,t,z,o]of[[0,2,gl.FLOAT,false,0],[1,2,gl.FLOAT,false,8],[2,4,gl.UNSIGNED_BYTE,true,16],[3,2,gl.UNSIGNED_BYTE,false,20]]){gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,t,z,24,o)}gl.bindVertexArray(null);
  // boş resim: kullanılmayan birimler geçerli kalsın
@@ -1560,7 +1570,8 @@ class Cizer{constructor(o){this.o=o;this.m0=this.m3=1;this.m1=this.m2=this.m4=th
  _yz(t,x,y,k){t=String(t);const q=yazi(t,this,this._o(),k),a=this._op;this.drawImage(q.c,x+q.x,y+q.y,q.w,q.h)}
  fillText(t,x,y){this._yz(t,x,y,0)}strokeText(t,x,y){this._yz(t,x,y,1)}measureText(t){olc.font=this.font;return olc.measureText(t)}
  createLinearGradient(a,b,c,d){return new Gecis(0,[a,b,c,d])}createRadialGradient(a,b,r,c,d,e){return new Gecis(1,[a,b,r,c,d,e])}}
-kur();
+try{kur()}catch(e){motorAc('2d',1);throw e}
+
 return{gl,Cizer,bas,isit(s){doku(s);bas();kul.fill(0)},dokuSil,kur,yuzey,
  // zemin gibi kendi programını çalıştıran çizimden önce ve sonra
  dis(o){bas();const h=o?yuzey(o):null;hedef=undefined;hz=0;if(h)coz(h);gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,h?h.fb:null);gl.disable(gl.BLEND);gl.disable(gl.STENCIL_TEST)},
@@ -1673,7 +1684,7 @@ function kalite(ms,t){if(ms>250||ms<=0){kaT=[];return}const T=hedMs(),alt=T*1.5,
 // ışık haritasının inceliği (oyun birimi başına nokta)
 const IZ=GM?2:1;
 // yeni motor üst üste hata verirse oyun kaydedilip eskisiyle açılır
-let gmH=0;function motorHata(){if(++gmH!==5)return;try{localStorage.setItem('kor-ada-motor','2d')}catch{return}if(G)save();location.reload()}
+let gmH=0,gmK=0;function motorHata(){if(++gmH!==5)return;if(G)save();motorAc('2d',1)}
 /* ---------- kare hızı ----------
    FPS: 60, 120 ya da 0 (sınırsız, ekranın hızı kadar). KF: 60 karelik adıma göre geçen süre; kareye bağlı yumuşatmalar bununla ölçeklenir.
    EKH: bu ekranda görülen en kısa kare aralığı */
@@ -1845,12 +1856,12 @@ function mkDraw(dt){if(!mk)return;mk.a+=dt;const d=['down','right','up','left'][
 // hesap eşitlenirken basıldıysa en çok 5 saniye beklenir ki eski kayıt açılmasın
 $('cont').onclick=()=>{if(!HS||!esP)return devam();if(devam.b)return;devam.b=1;$('cont').textContent='Eşitleniyor...';Promise.race([esP,new Promise(r=>setTimeout(r,5000))]).then(()=>{devam.b=0;if(mode==='title'&&!$('title').hidden){toTitle.yaz();devam()}})};
 function devam(){const s=loadS();if(!s)return;audio();begin(s);mode='play';show('hud',1);if(G.st===5&&!G.fl.br)G.st=4;if(G.st===13)G.st=12};
-function frame(t){requestAnimationFrame(frame);if(!kareVar(t))return;const dt=min(.05,(t-last)/1000||0);KF=clamp(dt*60,.05,3);kalite(t-last,t);last=t;update(dt);if(G)oklar(dt);avTick(dt);netTick(dt);mkDraw(dt);if(!GM)draw();else if(!GM.gl.isContextLost())try{draw();GM.bit();gmH=0}catch(e){setTimeout(()=>{throw e});motorHata()}music(dt);if((ui+=dt)>.08){ui=0;hud()}sayac(t)}
+function frame(t){requestAnimationFrame(frame);if(!kareVar(t))return;const dt=min(.05,(t-last)/1000||0);KF=clamp(dt*60,.05,3);kalite(t-last,t);last=t;update(dt);if(G)oklar(dt);avTick(dt);netTick(dt);mkDraw(dt);if(!GM)draw();else if(GM.gl.isContextLost()){if((gmK+=dt)>6){gmK=-1e9;gmH=4;motorHata()}}else try{gmK=0;draw();GM.bit();gmH=0}catch(e){setTimeout(()=>{throw e});motorHata()}music(dt);if((ui+=dt)>.08){ui=0;hud()}sayac(t)}
 size();toTitle();
 const hot=window.claude?.hot;hot?.snapshot?.(()=>{save();return{on:mode!=='title'&&!!G}});
 const start=d=>{if(d?.on&&loadS())$('cont').click()};
 document.fonts?.load?.('800 9px "Alegreya Sans"','Ağ').catch(()=>{});
-Promise.all(Object.entries(ART.img).map(([k,u])=>loadImg(k,u))).then(()=>{ART.img=null;try{glInit();if(GM)for(const k in IMG)if(/^(a[0-9]|cliff)/.test(k))GM.isit(IMG[k])}catch(e){PG=null;console.warn(e)}hot?.ready?hot.ready(start):start(hot?.data);acBas();$('load').remove();hzUygula();requestAnimationFrame(frame)}).catch(e=>{$('load').textContent='Görseller açılamadı. Tarayıcını güncelleyip yeniden dene.';console.error(e)});
+Promise.all(Object.entries(ART.img).map(([k,u])=>loadImg(k,u))).then(()=>{ART.img=null;try{try{glInit()}catch(e){if(GM)motorAc('2d',1);throw e};if(GM)for(const k in IMG)if(/^(a[0-9]|cliff)/.test(k))GM.isit(IMG[k])}catch(e){PG=null;console.warn(e)}hot?.ready?hot.ready(start):start(hot?.data);acBas();$('load').remove();hzUygula();requestAnimationFrame(frame)}).catch(e=>{$('load').textContent='Görseller açılamadı. Tarayıcını güncelleyip yeniden dene.';console.error(e)});
 /*TEST*/
 }
 </script>

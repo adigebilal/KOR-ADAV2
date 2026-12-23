@@ -1,4 +1,4 @@
-26
-975b671e3f992e3d42ec61239a95771175f82bacc9d5354074e149cb5d463d3c
-4825476
-Ateşi sürterek yak ve söndür, 3 et birden pişir, tütsülük, bozulan yiyecekler, mide ilacı
+27
+0311e945aaf418e6f9a2a1aa620939622a7ba16fedab026d9f2c7e41ea179af3
+4827756
+Çizim motoru değiştirme düzeltildi
