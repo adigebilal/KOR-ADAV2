@@ -1,5 +1,5 @@
-29
+30
 10
-1a84e5ed1b6345ba806cf1fb323d43527302c6d962a0281bcc9eeb34e2880c7f
-4864623
-Sandık: yere ve teknelere konur, eşyalarını saklar
+268e2bf4fefa94701e027bb3729a8a5fb1ddc4c1a7df1de5185b229e63c82491
+4865061
+Hesap: kayıt ol, kaldığın yerden başka cihazda devam et
