@@ -1,5 +1,5 @@
-32
+33
 10
-668216b5065dfb103f03928fde35730f329029477c65a5b3f7120f326a97ba48
-5490569
-Ev yapımı: duvar, pencere, kapı, çatı. Yaprak, tahta, taş. Duvara meşale.
+924f92fa5010b65c03154859135d2ae141e10c7fcdf28d6cd6e5de28429db72e
+5493465
+Etrafta 36 büyük ada, aralarında açık deniz ve kumluklar. Eski kayıtlar yerinde.
