@@ -1,5 +1,5 @@
-28
+29
 10
-9521348c57d31e5fe16a75c470cc13d577f695a87d60adcc0b285c86ffef4def
-4832171
-Güncelleme notları: hangi sürümde ne geldiğine giriş ekranından bak
+1a84e5ed1b6345ba806cf1fb323d43527302c6d962a0281bcc9eeb34e2880c7f
+4864623
+Sandık: yere ve teknelere konur, eşyalarını saklar
