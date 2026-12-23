@@ -1,5 +1,5 @@
-35
+36
 10
-ba95fbf98ad5a797c76052fab3b20f64699d310c24435592418f0ef7f67cb7ca
-5528062
-Her yeni oyunda farklı dünya: Kör Ada'nın tipi, şekli ve yerleri değişiyor, etraftaki adalar da. İlk görevler ateş, su ve çadır. Eski kayıtların adası aynı kaldı.
+63b79bc2b6212dd1f91e2afc453f1c23065684783aec4facde7818e8fe25e40b
+5802734
+Eve zemin geldi, ev parçaları küçüldü. Kurarken ve tokmakla düzenlerken sağa sola döndürebilirsin. Eski evler de yerinde küçülür.
