@@ -1,5 +1,5 @@
-40
+41
 10
-bd4b927d3b2fde67df25f361752b403697f7ef49e8f061a01ec1b62770c95a7e
-6204431
-Vuruş animasyonları yenilendi, yerde kayma bitti. Sal, tekne ve gemiden ok atılabiliyor. Hesap uyarısı düzeldi.
+7187bada1eb6df7bdfb163e91f497b137091eef5504011319c8583261be77027
+6209017
+Köy ve kamplarda çizim motorunun çöküp eskiye dönmesi düzeltildi. Oyun çok daha az bellek harcıyor.
