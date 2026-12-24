@@ -1,4 +1,4 @@
-41
-7187bada1eb6df7bdfb163e91f497b137091eef5504011319c8583261be77027
-6209017
-Köy ve kamplarda çizim motorunun çöküp eskiye dönmesi düzeltildi. Oyun çok daha az bellek harcıyor.
+42
+300b171daaa8dbe12c58b755a421aad8f6aa4af65e5771cba1af598137ccca49
+6209971
+Volkanik adada ekranın bozulup motorun eskiye dönmesi düzeltildi.
