@@ -1,5 +1,5 @@
-39
+40
 10
-9379632d7228d4618e30141a281d65578bd64acb835082f3ebbedaad9e911b80
-6200145
-İnternetten birlikte oyna: oda adı ve şifreyle, farklı internetlerden aynı dünyaya katılın.
+bd4b927d3b2fde67df25f361752b403697f7ef49e8f061a01ec1b62770c95a7e
+6204431
+Vuruş animasyonları yenilendi, yerde kayma bitti. Sal, tekne ve gemiden ok atılabiliyor. Hesap uyarısı düzeldi.
