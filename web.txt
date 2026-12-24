@@ -1,4 +1,4 @@
-43
-62351a5eee01a5ae8ae1205119b714120a251bcf4c247b6c5ae75ac3cc5ddf42
-6216475
-Giriş yap, kayıt ol ve internet odası artık eski uygulamada da çalışıyor.
+44
+5e35d406dd515343cf6b6df823119437226efee0963fd9ff9aee8781f45af370
+6221736
+Sırt çantan sırtında görünüyor ve doldukça büyüyor. Düşen çanta yenilendi.
