@@ -1,5 +1,5 @@
-42
+43
 10
-300b171daaa8dbe12c58b755a421aad8f6aa4af65e5771cba1af598137ccca49
-6209971
-Volkanik adada ekranın bozulup motorun eskiye dönmesi düzeltildi.
+62351a5eee01a5ae8ae1205119b714120a251bcf4c247b6c5ae75ac3cc5ddf42
+6216475
+Giriş yap, kayıt ol ve internet odası artık eski uygulamada da çalışıyor.
