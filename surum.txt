@@ -1,5 +1,5 @@
-45
+46
 10
-dcc2f82ce183c265b1796cb2ecdc278c56697b0ca5dae3a70cfd160861d74cc3
-6233390
-Yapıları dokunarak istediğin yere kur. Üretim tezgahı geldi. Kamplar düzenlendi.
+b541180a5af7e1cb23b3394ff6ae56478c847d21f831662854c7305ce8bc0c6c
+6233792
+Yapı artık tam dokunduğun yere geliyor. Karakterin görünmez olması düzeltildi.

@@ -444,7 +444,8 @@ function*kareler(look,c,q,o,n){const l={...DEF,...look},w=44*q,h=48*q;if(c.width
  c._v=(c._v|0)+1}
 const ISL=new Map();function sheet(look,c,q=6,o=0,n=16){ISL.delete(c);for(const _ of kareler(look,c,q,o,n));return c}
 // oyun sürerken: her karede birkaç ms çalışır, bitene kadar eski resim durur
-const yavas=(look,c,q=6,o=0,n=16)=>ISL.set(c,kareler(look,c,q,o,n));function isle(ms=4){if(!ISL.size)return;const s=performance.now()+ms;for(const[c,g]of ISL)do if(g.next().done){ISL.delete(c);break}while(performance.now()<s||0);}
+const yavas=(look,c,q=6,o=0,n=16)=>ISL.set(c,{y:()=>kareler(look,c,q,o,n),g:null,w:0});function isle(ms=4){if(!ISL.size)return;const s=performance.now()+ms;for(const[c,o]of ISL){// arada ekran kartına yüklenip boşaltıldıysa baştan başla
+ if(!o.g||c.width!==o.w)o.g=o.y();do if(o.g.next().done){ISL.delete(c);break}while(performance.now()<s||0);o.w=c.width}}
 // t: 0 köylü (8 adım + duruş), 1 asker (kolsuz 4 adım + duruş + 4 saldırı duruşu)
 function mini(look,c,q=5,t=0){L={...DEF,...look};const w=36*q,h=54*q;c.width=w*9;c.height=h*4;c._v=(c._v|0)+1;c._mip=c._at=true;X=c.getContext('2d');['down','up','side','sol'].forEach((d,y)=>{for(let j=0;j<9;j++){const i=t?j+9:j;seed(78);r();X.setTransform(q,0,0,q,w*j+18*q,h*y+50*q);X.save();X.beginPath();X.rect(-18,-50,36,54);X.clip();if(y===3)X.scale(-1,1);body(y>1?'side':d,i<8?i/8*TAU:i>8&&i<13?(i-9)/4*TAU:null,i>13?i-8:i>8?4:0);X.restore()}});return c}
 function one(look,c,d,ph,sc=6,ac_=0){L={...DEF,...look};X=c.getContext('2d');X.setTransform(1,0,0,1,0,0);X.clearRect(0,0,c.width,c.height);seed(78);r();X.setTransform(sc,0,0,sc,c.width/2,c.height-4*sc);if(d==='left'){X.scale(-1,1);d='side'}if(d==='right')d='side';body(d,ph,ac_)}
@@ -925,7 +926,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Enter'
  else if(e.code==='KeyE'){holdA=true;doAct()}else if(e.code==='Space'&&mode==='play'){e.preventDefault();eqv()==='bow'?nisanBas('tus'):attack()}else if(e.code==='KeyX')degis();else if(/^Digit[1-5]$/.test(e.code)&&mode==='play')slKul(+e.code[5]-1);else if(e.code.startsWith('Shift'))kosSec(1);else if(e.code==='KeyL')mode==='pan'?close():open('lvlP');else if(e.code==='Space'&&mode==='fish')reel();else if(e.code==='KeyU')mode==='pan'?close():open('ureP');else if(e.key==='+'||e.key==='=')zumla(.25);else if(e.key==='-')zumla(-.25);else if(e.code==='KeyC')mode==='pan'?close():open('bagP');else if((e.code==='KeyQ'||e.code==='KeyR')&&mode==='play')turnCam(e.code==='KeyQ'?1:-1);else if(e.code==='KeyM')mode==='pan'?close():open('mapP');else if(e.code==='KeyJ')mode==='pan'?close():open('logP');else if(e.code==='Escape')mode==='pan'?close():KR?kurX():open('menu')});
 addEventListener('keyup',e=>{if(kd[e.code]){keys[kd[e.code]]=0;ki()}if(e.code==='KeyE')holdA=false;if(e.code.startsWith('Shift'))kosSec(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend?.()}else if(mode!=='title')AC?.resume?.()});
-const SURUM=45;
+const SURUM=46;
 /* ================= BİRLİKTE: yerel ağ ================= */
 /* Dünya (görev, toplananlar, ateşler, düşmanlar, saat) ortaktır; çanta, can ve tekne kişiseldir.
    Ortak değerler yalnızca büyür, bu yüzden iki taraf da "büyük olanı al" kuralıyla birleşir. */
@@ -1446,7 +1447,8 @@ $('ayrB').onclick=$('ayrT').onclick=ayrAc;$('ayrX').onclick=ayrKapa;$('duzB').on
 /* ================= GÜNCELLEME EKRANI ================= */
 // her yayında başa bir satır eklenir: [sürüm, not, not, ...]
 const NOTLAR=[
-[45,'Yapılar artık kare kare yerleşmiyor. İstediğin yere dokun, sürükle, yeşilken üstüne dokunup kur. Ev parçaları eve yaklaşınca kendiliğinden yapışıyor.','Üretim tezgahı geldi. Alet, silah, tekne ve ev parçaları için önce Üretim, Kamp bölümünden tezgahını kur.','Düşman kampları ve köyler düzenlendi. İçlerinde ağaç, kaya, sandık ve hayvan kalmadı.'],
+[46,'Yapı artık tam dokunduğun yere geliyor. Daha uzağa da kurabilirsin.','Çantan büyürken karakterin bazen görünmez olması düzeltildi.'],
+ [45,'Yapılar artık kare kare yerleşmiyor. İstediğin yere dokun, sürükle, yeşilken üstüne dokunup kur. Ev parçaları eve yaklaşınca kendiliğinden yapışıyor.','Üretim tezgahı geldi. Alet, silah, tekne ve ev parçaları için önce Üretim, Kamp bölümünden tezgahını kur.','Düşman kampları ve köyler düzenlendi. İçlerinde ağaç, kaya, sandık ve hayvan kalmadı.'],
  [44,'Sırt çantan artık sırtında görünüyor. İçi doldukça büyüyor, sonunda kamp çantasına dönüşüyor. Arkadaşların da görüyor.','Ölünce çantan o anki büyüklüğüyle yere düşüyor. Daha küçük, turuncu ve parlıyor, uzaktan seçiliyor.'],
  [43,'Giriş yap, kayıt ol ve internet odası eski uygulamada da çalışıyor. Yeni APK kurmak gerekmiyor.','Buluttaki kayıtlar artık şifreli saklanıyor.'],
  [42,'Volkanik adada kesilen kuru ağaç yeniden filizlenince ekranın bozulması ve motorun eskiye dönmesi düzeltildi.','Çizilemeyen tek bir nesne artık oyunu durduramaz.','Eskiye dönen telefonlar yeni motora kendiliğinden geçer.','Eski telefonlarda ada değişince zeminin değişmemesi düzeltildi.'],
@@ -1570,7 +1572,7 @@ $('tsaB').onclick=()=>sanAc(1);
 /* yer seçme: KR={k tür, c malzeme, from taşınan, o oyuncuya göre yer, ne: neden olmaz} */
 const kurL=()=>[...G.fires.map(f=>[f.x,f.y,KUR[f.r?'firin':'fire'].w,f]),...tzA().map(z=>[z.x,z.y,KUR[z.t].w,z]),...YP.filter(z=>z.k!=='olu'&&!evMi(z.k)).map(z=>[z.x,z.y,KUR[z.k].w,z.q])];
 // KUZ: kurulabilen en uzak yer. Kampın ve köyün alanına bir şey kurulmaz; ele geçirilen kamp bizimdir
-const KUZ=150,kampY=(x,y)=>KMP&&!(KMP.t==='dusman'&&G.gone.ab0)&&kmpIc(x,y)?KMP.t==='koy'?'Burası köyün yeri. Dışına kur.':'Burası düşman kampı. Dışına kur ya da önce kampı ele geçir.':'';
+const KUZ=230,kampY=(x,y)=>KMP&&!(KMP.t==='dusman'&&G.gone.ab0)&&kmpIc(x,y)?KMP.t==='koy'?'Burası köyün yeri. Dışına kur.':'Burası düşman kampı. Dışına kur ya da önce kampı ele geçir.':'';
 function kurNe(k,x,y,from){const q=KUR[k],ky=kampY(x,y);if(ky)return ky;if(q.ev)return evNe(k,x,y);const w=q.w,d=hypot(x-G.x,y-G.y);if(d>KUZ)return'Çok uzak. Daha yakına koy.';for(const[a,b,v,f]of kurL())if(f!==from&&((x-a)/(w+v*.85))**2+((y-b)/((w+v)*.62+2))**2<1)return'Başka bir şeye çok yakın.';
  if(q.su){if(!suYer([x,y])||dep(x,y)>=24||blocked(x,y))return'Balık kapanı sığ suya kurulur. Kıyıya yaklaş.';return''}
  for(const[a,b]of[[0,0],[w,0],[-w,0],[w*.5,-w*.35],[-w*.5,-w*.35],[0,4]]){if(![1,2,5].includes(at(x+a,y+b))||!walk(x+a,y+b))return'Düz ve kuru bir yer lazım.';if(blocked(x+a,y+b))return'Burada bir engel var.'}
@@ -1600,10 +1602,11 @@ function kurOnay(){if(!KR)return;kurTick();if(!KR)return;if(KR.ne){sfx.no();retu
 function tokmakla(){if(G.sail||G.cave||F||yuzuyor())return toast('Tokmak karada, kurduğun şeylerin yanında kullanılır.');const l=kurL().map(l=>[hypot(l[0]-G.x,l[1]-G.y)-l[2]*.5,l]).filter(q=>q[0]<48).sort((p,q)=>p[0]-q[0])[0];{const e=evYak();if(e&&(!l||e[0]-8<l[0]))return evTasi(e[1])}if(!l){sfx.no();close();return toast('Yakında kurulu bir şey yok. Çadır, ateş, tuzak gibi bir şeyin yanına git.')}const f=l[1][3];kurBas(typeof f==='string'?YAP.exec(f)[1]:f.t||(f.r?'firin':'fire'),{from:f})}
 function kurCiz(add,SHD){if(!KR||KR.x==null)return;if(KUR[KR.k].ev)return evHayal(add,SHD);const{k,x,y,ne}=KR,q=KUR[k],yv=q.don?yonB(KR.r??(KR.from?null:yonK())):0,R=ne?'226,60,44':'92,214,84',p=calm?.7:.55+.25*sin(time*5);SHD.push([x,y,()=>{ctx.globalAlpha=1;ctx.fillStyle=`rgba(${R},.3)`;ctx.strokeStyle=`rgba(${R},.95)`;ctx.lineWidth=1.6;ctx.beginPath();ctx.ellipse(x,y-1,q.w+5,(q.w+5)*.5,0,0,7);ctx.fill();ctx.stroke()}]);add(x,y,()=>{donCiz(k,x,y,yv,s=>{ctx.globalAlpha=.8;put(s,x,y);ctx.globalAlpha=p;ctx.drawImage(tint(s,ne?'#e23c2c':'#4fd647',4),x-s.ax,y-s.ay,s.w,s.h)});ctx.globalAlpha=1},1)}
 /* Yere dokununca hayalet oraya gelir, sürükleyince parmağı izler, üstüne kısa dokununca kurulur. Tokmakla taşırken başka bir yapıya dokununca o seçilir */
-const kurHit=e=>{if(KR.x==null)return false;const p=pj(KR.x,KR.y),ev=KUR[KR.k].ev,h=ev==='zem'?8:ev==='cat'?EH+10:ev?32:min(26,S[KUR[KR.k].s].h*.8),X=abs(e.clientX-p.x)/p.k,Y=(p.y-e.clientY)/p.k;return X<14&&Y>-8&&Y<h},
+// ekran noktası oyun birimine: pj ve ipj bu birimi kullanır
+const dokXY=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)*vw/r.width,(e.clientY-r.top)*vh/r.height]},kurHit=e=>{if(KR.x==null)return false;const p=pj(KR.x,KR.y),ev=KUR[KR.k].ev,h=ev==='zem'?8:ev==='cat'?EH+10:ev?32:min(26,S[KUR[KR.k].s].h*.8),[ex,ey]=dokXY(e),X=abs(ex-p.x)/p.k,Y=(p.y-ey)/p.k;return X<14&&Y>-8&&Y<h},
  kurDok=(x,y)=>{if(!KR.from)return null;const ev=KUR[KR.k].ev,l=kurL().map(l=>[hypot(l[0]-x,l[1]-y),l[3]]);for(const z of[...EVE.values(),...(ev&&evKat(ev)?evHar(ev).values():[])])l.push([hypot(z.x-x,z.y-y),z.q]);l.sort((a,b)=>a[0]-b[0]);return l[0]&&l[0][0]<10&&l[0][1]!==KR.from?l[0][1]:null};
-{let P=null;const g=e=>{const[x,y]=ipj(e.clientX,e.clientY),a=x+P.ox-G.x,b=y+P.oy-G.y,d=hypot(a,b)||1,k=min(1,(KUZ-4)/d);KR.a=[G.x,G.y];KR.o=[a*k,b*k];KR.d=G.dir};
- cv.addEventListener('pointerdown',e=>{if(!KR||mode!=='play'||e.avB||e.pointerId===jp)return;if(P){P.m=1;return}const[x,y]=ipj(e.clientX,e.clientY),h=kurHit(e);P={i:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),h,m:0,ox:h?KR.x-x:0,oy:h?KR.y-y:0};if(h)return;
+{let P=null;const g=e=>{const[x,y]=ipj(...dokXY(e));KR.a=[G.x,G.y];KR.o=[x+P.ox-G.x,y+P.oy-G.y];KR.d=G.dir};
+ cv.addEventListener('pointerdown',e=>{if(!KR||mode!=='play'||e.avB||e.pointerId===jp)return;if(P){P.m=1;return}const[x,y]=ipj(...dokXY(e)),h=kurHit(e);P={i:e.pointerId,x:e.clientX,y:e.clientY,t:performance.now(),h,m:0,ox:h?KR.x-x:0,oy:h?KR.y-y:0};if(h)return;
   const f=kurDok(x,y);if(f){P=null;sfx.pick();const m=typeof f==='string'&&YAP.exec(f),z=m&&evMi(m[1])&&YP.find(z=>z.q===f);return z?evTasi(z):kurBas(m?m[1]:f.t||(f.r?'firin':'fire'),{from:f})}g(e)});
  cv.addEventListener('pointermove',e=>{if(!P||e.pointerId!==P.i||!KR)return;if(ZM.p.size>1){P.m=1;return}if(!P.m&&hypot(e.clientX-P.x,e.clientY-P.y)<9)return;P.m=1;g(e)});
  for(const n of['pointerup','pointercancel'])cv.addEventListener(n,e=>{if(!P||e.pointerId!==P.i)return;const q=P;P=null;if(n==='pointerup'&&KR&&q.h&&!q.m&&mode==='play'&&performance.now()-q.t<600)kurOnay()})}
