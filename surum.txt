@@ -1,5 +1,5 @@
-46
+47
 10
-b541180a5af7e1cb23b3394ff6ae56478c847d21f831662854c7305ce8bc0c6c
-6233792
-Yapı artık tam dokunduğun yere geliyor. Karakterin görünmez olması düzeltildi.
+73c0ad662d62943dad4599d39ee6ff73a00d2e9921169d76e7b0780469782e6c
+6241819
+Bilgisayarda fareyle oynanıyor: sol tuş yürür ve kullanır, sağ tuş vurur ve nişan alır.
