@@ -1,5 +1,5 @@
-48
+49
 10
-4cd28885a27af142321a510d25062fffb70bce59f0bb1b3239d3ad9a81defee7
-6251587
-Bıçakla yağmalama, kırılan aletler, el feneri ve sabit fener.
+5e96123dbb7c9a9674d32b1aa9a927187391a52096d47650315cd89d1b0bd3ab
+6256326
+Çanta ve Üretimde arama, bıçak en üstte, cesetlerin gözleri çarpı.
