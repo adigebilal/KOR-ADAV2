@@ -1,5 +1,5 @@
-50
+51
 10
-f63f9becd618372cefcd54580f1e1013096a641302091858b3de13855b8e9a0d
-6264186
-Kürek geldi, büyük taşıtlar seviyeyle açılıyor, Üretim ekranı sadeleşti.
+fdd717151941e919b8078fe5a0b4e5509e0f87a76d03f9a90343b05fdebd5702
+6267575
+Güncellemeler artık kendiliğinden iniyor, köylülerin görünüşü adlarına uyuyor. (6,0 MB)
