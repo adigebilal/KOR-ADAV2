@@ -1,5 +1,5 @@
-56
+57
 10
-7bed4101bb91a4bd7602f7fd563464203a978fb04648d2343f4b966686ec2658
-6370895
-Çantadaki eşyayı yere at ya da sil. Görevler artık kendi düğmesiyle açılır. (6,1 MB)
+a311ecd7c87d7277461240febc5c43fe1c3a4adb7ef4f67c258e9bb934ec641b
+6375425
+Paşa'dan ve adandan bildirimler geldi. Almak için yeni uygulamayı bir kez kur, giriş ekranında düğmesi var. (6,1 MB)
