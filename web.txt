@@ -1,4 +1,4 @@
-55
-03aeb24df5e34b3d9f54f51a79fbd598d7d4123058ace09103fa69691dcfe8b6
-6366643
-Mevsimler geldi, kışa hazırlan. Köpek alıştır, mağaranın derinlerine in, başarımlarla yeni kıyafetler aç. (6,1 MB)
+56
+7bed4101bb91a4bd7602f7fd563464203a978fb04648d2343f4b966686ec2658
+6370895
+Çantadaki eşyayı yere at ya da sil. Görevler artık kendi düğmesiyle açılır. (6,1 MB)
