@@ -92,7 +92,7 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
  <button id="swB" class="btn alt" aria-label="Silah değiştir" hidden><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h14l-4-4M20 15H6l4 4"/></svg></button>
  <div id="slt" aria-label="Hızlı kullanım"></div>
  <div id="kurB" aria-label="Kurma ayarları" hidden><button class="btn alt" data-d="-1"><img data-i="solad" alt="">Sola</button><button class="btn alt" data-d="1"><img data-i="sagad" alt="">Sağa</button><button class="btn alt" data-d="b"><img data-i="ev" alt="">Başka parça</button><button class="btn alt" data-d="s"><img data-i="iptal" alt="">Sök</button><button class="btn alt" data-d="k"><img data-i="kap2" alt=""><span id="kapT">Kapıyı aç</span></button></div>
- <div id="ogr" class="box" role="status" hidden><b id="ogrN"></b><p id="ogrT"></p><button class="btn alt" id="ogrG">Öğreticiyi geç</button></div>
+ <div id="ogr" class="box" role="status" hidden><div><b id="ogrN"></b><p id="ogrT"></p></div><button class="btn alt" id="ogrG" aria-label="Öğreticiyi geç">Geç</button></div>
  <button id="gorB" class="btn alt" aria-label="Görevler"><img data-i="gorev" alt=""></button>
  <button id="lvB" class="btn alt" aria-label="Seviyeler"><img data-i="lvl" alt=""></button>
 </div>
@@ -289,8 +289,8 @@ body.fareli #hud:not(.duz) #joy{visibility:hidden}
 #apkB{background:#4f6b34;box-shadow:inset 0 3px 0 #7c9a58,inset 0 -4px 0 #32461f}#apkB[hidden],#bilA[hidden],#bilK[hidden]{display:none}#gunB:not([hidden])~#apkB{display:none}
 #bagG{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15px}#bagG span{white-space:nowrap}#bagG .pc{flex:1;margin:0}#bagG u{display:block;height:100%}
 #saK{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:9px;line-height:1.15}#saK img{width:34px;height:34px}#saK small{display:block;margin:0;font-size:13px}
-#ogr{position:absolute;left:50%;top:128px;transform:translateX(-50%);width:min(330px,calc(100% - 24px));padding:10px 14px;pointer-events:none;text-align:center;box-sizing:border-box;z-index:2}#ogr[hidden]{display:none}#ogr b{color:#ffd26a;font-size:15px}#ogr p{margin:4px 0 8px;font-size:16px;line-height:1.25}#ogr .btn{pointer-events:auto;min-height:40px;padding:4px 14px;font-size:14px}
-@media(max-width:560px) and (orientation:portrait){#ogr{top:194px;left:12px;transform:none;width:calc(100% - 98px)}}#toast{z-index:3}@media(max-height:480px){#ogr{top:62px;width:min(330px,38%);padding:7px 10px}#ogr p{font-size:14px;margin:2px 0 6px}#ogr .btn{min-height:36px}}
+#ogr{position:absolute;left:10px;top:128px;width:min(270px,calc(100% - 20px));padding:6px 8px 6px 11px;pointer-events:none;box-sizing:border-box;z-index:2;display:flex;align-items:center;gap:8px;background:#1d130d8c;border-color:#120b0899;box-shadow:none}#ogr[hidden]{display:none}#ogr div{flex:1;min-width:0;text-shadow:0 1px 2px #000,0 0 3px #000}#ogr b{color:#ffd26a;font-size:12px;line-height:1}#ogr p{margin:1px 0 0;font-size:14px;line-height:1.18}#ogr .btn{pointer-events:auto;flex:none;min-height:44px;min-width:44px;padding:2px 9px;font-size:14px;opacity:.85}
+#toast{z-index:3}@media(max-width:560px) and (orientation:portrait){#ogr{width:min(236px,calc(100% - 20px))}}
 .ogv{animation:ogv 1.1s ease-in-out infinite!important}@keyframes ogv{0%,100%{box-shadow:0 0 0 3px #ffd45a}50%{box-shadow:0 0 0 9px #ffd45a55}}#cam.ogv{border-radius:30px}#joy.ogv{border-radius:50%}@media(prefers-reduced-motion:reduce){.ogv{animation:none!important;box-shadow:0 0 0 4px #ffd45a}}
 @media(max-width:420px){#kurB button{min-width:0;flex:1 1 0;padding:4px 3px;font-size:12px}}
 </style>
@@ -1072,7 +1072,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='BUTTON'&&(e.code==='Enter'
  else if(e.code==='KeyE'){holdA=true;doAct()}else if(e.code==='Space'&&mode==='play'){e.preventDefault();eqv()==='bow'?nisanBas('tus'):attack()}else if(e.code==='KeyX')degis();else if(/^Digit[1-5]$/.test(e.code)&&mode==='play')slKul(+e.code[5]-1);else if(e.code.startsWith('Shift'))kosSec(1);else if(e.code==='KeyG')mode==='pan'?close():open('gorP');else if(e.code==='KeyL')mode==='pan'?close():open('lvlP');else if(e.code==='Space'&&mode==='fish')reel();else if(e.code==='KeyU')mode==='pan'?close():open('ureP');else if(e.key==='+'||e.key==='=')zumla(.25);else if(e.key==='-')zumla(-.25);else if(e.code==='KeyC')mode==='pan'?close():open('bagP');else if((e.code==='KeyQ'||e.code==='KeyR')&&mode==='play')turnCam(e.code==='KeyQ'?1:-1);else if(e.code==='KeyM')mode==='pan'?close():open('mapP');else if(e.code==='KeyJ')mode==='pan'?close():open('logP');else if(e.code==='Escape')mode==='pan'?close():KR?kurX():open('menu')});
 addEventListener('keyup',e=>{if(kd[e.code]){keys[kd[e.code]]=0;ki()}if(e.code==='KeyE')holdA=false;if(e.code.startsWith('Shift'))kosSec(0)});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){save();AC?.suspend?.()}else if(mode!=='title')AC?.resume?.()});
-const SURUM=58;
+const SURUM=59;
 /* ================= BİRLİKTE: yerel ağ ================= */
 /* Dünya (görev, toplananlar, ateşler, düşmanlar, saat) ortaktır; çanta, can ve tekne kişiseldir.
    Ortak değerler yalnızca büyür, bu yüzden iki taraf da "büyük olanı al" kuralıyla birleşir. */
@@ -1531,17 +1531,25 @@ $('gorB').onclick=()=>open('gorP');
    Yalnız yeni oyun kuran görür (G.og = sıradaki adım). Odaya katılan ve kayıttan devam eden görmez. Adım iş yapılınca kendi geçer.
    [parlayan düğme, dokunmatik yazı, klavye yazısı, yapıldı mı (o: adım başındaki durum)] */
 const OGM=()=>['wood','stone','rope','berry','coco','plastik','kil'].reduce((a,k)=>a+(G.inv[k]||0),0),OGR=[
- ['joy','Yürümek için soldaki çubuğu it. Sonuna kadar itersen koşarsın.','W A S D ile yürü ya da gitmek istediğin yere tıkla. Shift ile koşarsın.',o=>hypot(G.x-o.x,G.y-o.y)>45],
- ['cam','Bu oklarla kamerayı çevir. Koşarken de çevirebilirsin.','Q ve R ile kamerayı çevir.',o=>rot!==o.r],
- ['act','Yerdeki dala, taşa ya da eğrelti otuna yaklaş. Bu düğmeyle topla.','Dala, taşa ya da eğrelti otuna yaklaş, E ile topla ya da üstüne tıkla.',o=>OGM()>o.m],
+ ['joy','Soldaki çubukla yürü. Sonuna kadar itersen koşarsın.','W A S D ile yürü ya da gitmek istediğin yere tıkla. Shift ile koşarsın.',o=>hypot(G.x-o.x,G.y-o.y)>45],
+ ['cam','Bu oklarla kamerayı çevir.','Q ve R ile kamerayı çevir.',o=>rot!==o.r],
+ ['act','Yerdeki dala ya da taşa yaklaş, bu düğmeyle topla.','Dala, taşa ya da eğrelti otuna yaklaş, E ile topla ya da üstüne tıkla.',o=>OGM()>o.m],
  ['hit','Bu düğme vurur. Bir kez dene.','Boşluk ya da sağ tık vurur. Bir kez dene.',()=>swing>0],
- ['bag','Topladıkların çantanda. Çanta '+GOZS+' göz alır, fazlasını sandıkta saklarsın. Aç, bak.','Topladıkların çantanda, '+GOZS+' göz alır. Fazlasını sandıkta saklarsın. C ile aç.',o=>o.p==='bagP'],
- ['ure','Ateş, alet, sandık ve evi buradan yaparsın. Aç, bak.','Ateş, alet, sandık ve evi buradan yaparsın. U ile aç.',o=>o.p==='ureP'],
- ['gorB','Sıradaki görevin burada yazar. Son adım: aç, bak.','Sıradaki görevin burada yazar. Son adım: G ile aç.',o=>o.p==='gorP']];
+ ['bag','Çantan '+GOZS+' göz alır, fazlasını sandığa koy. Aç, bak.','Topladıkların çantanda, '+GOZS+' göz alır. Fazlasını sandıkta saklarsın. C ile aç.',o=>o.p==='bagP'],
+ ['ure','Ateş, alet ve evi buradan yaparsın. Aç, bak.','Ateş, alet, sandık ve evi buradan yaparsın. U ile aç.',o=>o.p==='ureP'],
+ ['gorB','Görevin burada yazar. Son adım: aç, bak.','Sıradaki görevin burada yazar. Son adım: G ile aç.',o=>o.p==='gorP']];
 let ogD=null;function ogSon(t){G.og=0;ogD=null;$('ogr').hidden=true;for(const b of document.querySelectorAll('.ogv'))b.classList.remove('ogv');save();toast(t)}
+// kutu tuşların üstüne gelmez: üstten aşağı ilk boş yeri bulur (tuşlar oyuncuya göre yer değiştirebilir)
+const OGE=['stats','cam','zum','gorB','lvB','log','mapB','bag','ure','act','hit','kal','swB','slt','joy','top','sesB','fin'];let ogY=0;
+function ogYer(){if(time-ogY<.4&&time>=ogY)return;ogY=time;const e=$('ogr'),W_=innerWidth,H_=innerHeight,L=OGE.map(i=>$(i)).filter(b=>b&&!b.hidden).map(b=>[b.getBoundingClientRect(),b.id==='stats'?.02:1]).filter(r=>r[0].width),
+ ust=(x,y,w,h)=>{let q=0;for(const[r,k]of L){const a=min(x+w+4,r.right)-max(x-4,r.left),c=min(y+h+4,r.bottom)-max(y-4,r.top);if(a>0&&c>0)q+=(1e4+a*c)*k}return q};
+ // yeri hâlâ boşsa kıpırdamaz
+ const o=e.getBoundingClientRect();if(ogD.kn&&!ust(o.x,o.y,o.width,o.height)&&o.right<=W_)return;ogD.kn=1;
+ let b=null,n=1e9;for(const g of[0,206,172]){e.style.width=g?g+'px':'';const w=e.offsetWidth,h=e.offsetHeight;for(let y=8;y<H_*.72-h;y+=6)for(let x=8;x<=W_-w-8;x+=8){const m=abs(x+w/2-W_/2);let q=y*.5+m*.15+(g?206-g+40:0);if(abs(y+h/2-H_*.52)<h/2+30&&m<w/2+22)q+=400;if(q<n&&(q+=ust(x,y,w,h))<n){n=q;b=[x,y,g]}}}
+ if(b){e.style.left=b[0]+'px';e.style.top=b[1]+'px';e.style.width=b[2]?b[2]+'px':''}}
 function ogTik(){const a=G.og>0&&!(N&&!N.host)&&!scene&&!F;if(!a){if(!$('ogr').hidden)$('ogr').hidden=true;if(ogD){ogD=null;for(const b of document.querySelectorAll('.ogv'))b.classList.remove('ogv')}return}
  const s=OGR[G.og-1];if(!s)return void(G.og=0);const f=FM.tip==='mouse';if(ogD?.g!==G||ogD.n!==G.og){for(const b of document.querySelectorAll('.ogv'))b.classList.remove('ogv');ogD={g:G,n:G.og,x:G.x,y:G.y,r:rot,m:OGM()};$(s[0]).classList.add('ogv')}
- if(ogD.f!==f){ogD.f=f;$('ogrN').textContent=`Öğretici ${G.og}/${OGR.length}`;$('ogrT').textContent=s[f?2:1]}$('ogr').hidden=mode!=='play';
+ if(ogD.f!==f){ogD.f=f;$('ogrN').textContent=`Öğretici ${G.og}/${OGR.length}`;$('ogrT').textContent=s[f?2:1]}$('ogr').hidden=mode!=='play';if(mode==='play')ogYer();
  if(mode==='pan')for(const p of['bagP','ureP','gorP'])if(!$(p).hidden)ogD.p=p;if(s[3](ogD)){sfx.pick();if(G.og>=OGR.length)ogSon('Öğretici bitti. Gece olmadan ateş yak!');else{G.og++;ogTik()}}}
 $('ogrG').onclick=()=>ogSon('Öğreticiyi geçtin. Takılırsan görev düğmesine bak.');
 function slBag(){if(!Array.isArray(G.sl)||G.sl.length!==5)G.sl=slT_(G.sl);if(SEC&&!has(SEC))SEC=null;const q=SEC&&slK(SEC),g=q?G.sl.indexOf(q):-1;$('slB').innerHTML=`<div id="secB">${SEC?`<img src="${IC[SEC]}" alt=""><span><b>${NAMES[SEC]}</b><small>${SEC==='bozuk'?'Yersen zehirlenirsin':bozS(SEC)||(OMUR[SEC]?omrK(SEC)+'/'+OMUR[SEC]+' vuruşu kaldı':q?g>=0?'Başka göz seçebilirsin':'Koyacağın göze dokun':(G.inv[SEC]||0)+' tane var')}</small></span>${kulY(SEC)?`<button class="btn" data-u="1">${kulT(SEC)}</button>`:''}${g>=0?'<button class="btn alt" data-c="1">Çıkar</button>':''}${atHtml()}`:`<span><small>${slS>=0?'Şimdi bu göze koyacağın eşyaya dokun.':'Adını görmek ve kullanmak için bir eşyaya dokun.'}</small></span>`}</div><div class="slr${q?' hz':''}">${slHtml(1)}</div>${yedHtml()}`}
@@ -1653,7 +1661,8 @@ $('ayrB').onclick=$('ayrT').onclick=ayrAc;$('ayrX').onclick=ayrKapa;$('duzB').on
 /* ================= GÜNCELLEME EKRANI ================= */
 // her yayında başa bir satır eklenir: [sürüm, not, not, ...]
 const NOTLAR=[
-[58,'Kurduğun bir şeyin yerini değiştirmek için üstüne dokun. Çantanda tokmak olmalı.','Tarlayı bozmak ya da taşımak için üstüne basılı tut.','Koşarken kamera çevrilir, çanta ve öteki düğmeler de çalışır.','Yer seçerken yakındaki kapıyı alttaki düğmeyle açarsın.','Bir gün artık 10 dakika. Açlık ve susuzluk da buna göre yavaşladı.','Çanta 24 göz oldu, her göze aynı eşyadan 20 tane sığar. Alet, silah ve kıyafet yer tutmaz. Fazlasını sandığa koy.','İki katlı sandık geldi. Evde, salda ve teknede sandığın üstüne ikinci kat eklenir.','Yeni oyuna başlayan kısa bir öğretici görür, isteyen geçer.'],
+[59,'Öğretici kutusu küçüldü, saydamlaştı ve artık tuşların üstüne gelmiyor.'],
+ [58,'Kurduğun bir şeyin yerini değiştirmek için üstüne dokun. Çantanda tokmak olmalı.','Tarlayı bozmak ya da taşımak için üstüne basılı tut.','Koşarken kamera çevrilir, çanta ve öteki düğmeler de çalışır.','Yer seçerken yakındaki kapıyı alttaki düğmeyle açarsın.','Bir gün artık 10 dakika. Açlık ve susuzluk da buna göre yavaşladı.','Çanta 24 göz oldu, her göze aynı eşyadan 20 tane sığar. Alet, silah ve kıyafet yer tutmaz. Fazlasını sandığa koy.','İki katlı sandık geldi. Evde, salda ve teknede sandığın üstüne ikinci kat eklenir.','Yeni oyuna başlayan kısa bir öğretici görür, isteyen geçer.'],
  [57,'Android uygulamasına bildirimler geldi: Paşa acıkınca ya da adana uzun süre bakmayınca kısa bir haber gelir. Gece gelmez, sayısını Ayarlar bölümünden seçer ya da kapatırsın.','Güncelleme bildiriminin kendi sesi var.','Bildirimler için giriş ekranındaki düğmeyle yeni uygulamayı bir kez kur. Kayıtların silinmez.'],
  [56,'Çantadaki bir eşyaya dokununca Yere at ve Sil çıkar. Bir tanesini, yarısını ya da hepsini seçersin. Yere atılanı arkadaşın alabilir.','Görev yazısı ekrandan kalktı, sol üstteki kâğıt düğmesiyle açılır. Yeni görev gelince düğme parlar.','Geri itilen düşman ve hayvanlar artık su kıyısında takılı kalmaz.'],
  [55,'Mevsimler geldi: yaz, güz, kış, bahar. Kışın ekin büyümez, çalılar yemiş vermez, gündüz de üşürsün. Et tütsüle, sandığını doldur, deri kıyafet giy.','Başıboş köpeği kementle yakala, üç kez et ver, dostun olsun. Yılanı uzaktan sezip havlar, sana saldıranı ısırır.','Mağaranın altında iki kat daha var. İndikçe karanlık artar, dev örümcekler ve bir kraliçe bekler. Demir ve kristal çıkar, kristalden kolye ve bileme taşı yap.','21 başarım geldi, Mola menüsünde. Ödül olarak yeni saç, kıyafet ve şapka açılır.'],
