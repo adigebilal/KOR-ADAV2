@@ -1,4 +1,4 @@
-60
-69ebfb7cd2a4ed9567493458a58c7d9ff2e533cb407a985989f24312df1016c2
-6393696
-Yaratıklar artık duvarın arkasından vuramıyor. Çadıra girip saklanabilirsin. (6,1 MB)
+61
+c8ae6879ce9e1f8a87fa4b4b56762b0405c72fcd7cf93831f1b53a139ef2d009
+6406192
+Deniz artık tek parça: adadan adaya yükleme olmadan gidersin. Haritada kendini ve pusulayı görürsün, adalar farklı uzaklıkta. (6,1 MB)
