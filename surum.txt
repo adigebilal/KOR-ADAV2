@@ -1,5 +1,5 @@
-59
+60
 10
-6df529b19ef02a8987833ed50c4c3a627f1fc1016ac11442202560e84cb37827
-6391515
-Öğretici kutusu küçüldü, saydamlaştı ve tuşların üstüne gelmiyor. (6,1 MB)
+69ebfb7cd2a4ed9567493458a58c7d9ff2e533cb407a985989f24312df1016c2
+6393696
+Yaratıklar artık duvarın arkasından vuramıyor. Çadıra girip saklanabilirsin. (6,1 MB)
