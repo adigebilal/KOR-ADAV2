@@ -1,4 +1,4 @@
-61
-c8ae6879ce9e1f8a87fa4b4b56762b0405c72fcd7cf93831f1b53a139ef2d009
-6406192
-Deniz artık tek parça: adadan adaya yükleme olmadan gidersin. Haritada kendini ve pusulayı görürsün, adalar farklı uzaklıkta. (6,1 MB)
+62
+cae4c15a19e074bae55760cce220fb35310b3f75e9caa03ee2342865a2e46ad1
+6406259
+Güncelleme notlarında yalnız son 3 sürüm görünür. (6,1 MB)
