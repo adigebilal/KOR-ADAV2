@@ -1,5 +1,5 @@
-64
+65
 10
-7279b382c3558acdc92469721562da02b421875779454132b900179bd0c19e29
-6432650
-Koyun ve inek geldi, köpek kalktı. Helikopter yapılır, oyun uçakla biter. Etkileş düğmesi bölünür, fidan elde kalır. (6,1 MB)
+2cb96f8b79f323b54130a27e13657fa539cdf4f88bc720f58e9f4e5d624a80b8
+6441208
+Bilgisayarda yeni tuşlar: E al, sol tık saldır, sağ tık kalkan, G yere bırak. Ayarlardan tuşları değiştirebilirsin. (6,1 MB)
